@@ -34,6 +34,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:14px 14px 0}
 .panel{background:rgba(0,0,0,.18);border-radius:20px;padding:14px;margin-bottom:14px}
 .ptitle{display:flex;align-items:center;gap:10px;font:800 20px Alegreya,Georgia,serif;margin:0 0 12px;flex-wrap:wrap}
+.odisc{font:700 12px "Golos Text";border:1px solid #cdbb9a;background:#fff8ec;color:#3a2a1a;border-radius:8px;padding:3px 8px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}.odisc:hover{background:#f3e3c6}.odisc svg{width:14px;height:14px}
 .ptitle .meta{font:600 13px "Golos Text";color:var(--mute);display:flex;gap:12px;margin-left:auto;align-items:center}
 .ptitle .meta span{display:flex;align-items:center;gap:4px}.ptitle .meta .ic{width:17px;height:17px}
 .shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:14px}
@@ -57,6 +58,7 @@ button{font:inherit;color:inherit}
 .omkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ocard{background:var(--paper);color:var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3);position:relative;touch-action:none}
 .ocard .ws{display:block;width:100%;height:auto}
+.ostys{position:absolute;top:4px;right:4px;display:flex;flex-direction:column;gap:2px;pointer-events:none}.ostys span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 1.5px #fff8ec,0 1px 3px rgba(0,0,0,.4)}.ostys svg{width:12px;height:12px}
 .ocard .on{padding:5px 7px 7px;font-size:12px;font-weight:700;line-height:1.2}
 .chips{display:flex;gap:2px;margin-top:4px;width:100%}.chips i{flex:1;height:7px;border-radius:2px;display:block}
 .ocard.ok{box-shadow:0 0 0 3px var(--brass),0 4px 10px rgba(0,0,0,.3)}
@@ -361,8 +363,8 @@ const TN={base:"Полотно",glass:"Фрамуга",portal:"Портал",pan
 const LN=TYPES.map(t=>TN[t]);
 const LH=["стулки дверей","засклене вікно над дверима","рама й арка навколо","панелі на стулках","ручки, калатала","декор над входом"];
 const ACC=TYPES.map(t=>[t]);
-/* колода: 6 стилів × 6 типів; копій кожної деталі = кількість гравців (2→72, 3→108, 4→144); за хід — до 3 деталей */
-const COPIES=4,copiesFor=n=>Math.max(2,Math.min(4,n)),MAXP=3;
+/* колода: 6 стилів × 6 типів; копій кожної деталі: 2–3 гравці — по 3 (108), далі = кількість гравців (4→144); за хід — до 3 деталей */
+const COPIES=4,copiesFor=n=>Math.max(3,n),MAXP=3;
 const PARTS=[];SK.forEach(s=>TYPES.forEach(t=>{for(let c=0;c<COPIES;c++)PARTS.push({id:PARTS.length,t,s,c});}));
 const MK=10,STMAX=10,OM=3,HMAX=3;
 const SEATC=["#d6a640","#5fb3d6","#e07a6a","#97c873"];
@@ -544,15 +546,16 @@ function targets(g,seat,pid){const P=g.pl[seat],p=PT(pid),res=[];
   if(ACC[n].includes(p.t))res.push({slot:i,layer:n});for(let k=0;k<n;k++)if(ACC[k].includes(p.t))res.push({slot:i,layer:k,rep:true});});return res;}
 function doorScore(d){if(!isDone(d))return 0;let s=0,m=0;d.L.forEach((id,i)=>{s++;if(d.o>=0&&PT(id).s===ORD[d.o].req[i]){s++;m++;}});return s+(m===NL?3:0);}
 function matches(d){return d.o<0?0:d.L.filter((id,i)=>id!=null&&PT(id).s===ORD[d.o].req[i]).length;}
-function score(g,i){const P=g.pl[i];return P.doors.reduce((a,d)=>a+doorScore(d),0)+P.work+(P.hc||0)-P.brak-(g.over?P.st.length:0)+(g.over&&typeof extras==="function"?extras(g,i).tot:0);}
+function score(g,i){const P=g.pl[i];return Math.max(0,P.doors.reduce((a,d)=>a+doorScore(d),0)+P.work+(P.hc||0)-P.brak-(g.over?P.st.length:0)+(g.over&&typeof extras==="function"?extras(g,i).tot:0));}
 function apply(g,seat,m){if(!g||g.over||seat!==g.cur||!m)return false;const P=g.pl[seat];
  switch(m.a){
  case "order":{if(g.otook||P.hand.length>=HMAX||!g.om.includes(m.o))return false;g.om.splice(g.om.indexOf(m.o),1);P.hand.push(m.o);refillO(g);g.otook=true;g.fx={k:"order",o:m.o,seat};return true;}
- case "mdisc":{/* скид групи з крамниці (колір або тип) замість «взяти»; крамниця поповнюється, далі крок 2 */if(g.phase!=="take"||g.mdisc||!g.market.includes(m.pid)||(m.mode!=="s"&&m.mode!=="t"))return false;const ids=takeSet(g,m.pid,m.mode);g.market=g.market.filter(id=>!ids.includes(id));g.disc.push(...ids);const r0=g.rs;refillM(g);g.mdisc=true;g.phase="place";g.fx={k:"mdisc",pid:m.pid,ids,rs:g.rs>r0};return true;}
+ case "odisc":{/* 3 відкриті замовлення під низ колоди, викласти нові; потім можна взяти 1 */if(g.mdisc||g.otook||!g.om.length||!cnt(g.od))return false;const old=g.om.slice();g.od.unshift(...old);g.om=[];refillO(g);g.mdisc=true;g.fx={k:"odisc",seat,ids:old};return true;}
+ case "mdisc":{/* скид групи з крамниці (колір або тип); крамниця поповнюється, потім ще можна взяти або піти на підробіток; 1 скид за хід (спільний з вітриною замовлень) */if(g.phase!=="take"||g.mdisc||!g.market.includes(m.pid)||(m.mode!=="s"&&m.mode!=="t"))return false;const ids=takeSet(g,m.pid,m.mode);g.market=g.market.filter(id=>!ids.includes(id));g.disc.push(...ids);const r0=g.rs;refillM(g);g.mdisc=true;g.fx={k:"mdisc",pid:m.pid,ids,rs:g.rs>r0};return true;}
  case "take":{if(g.phase!=="take"||!g.market.includes(m.pid)||(m.mode!=="s"&&m.mode!=="t"))return false;const ids=takeSet(g,m.pid,m.mode);if(ids.length>free(g,seat))return false;
   g.market=g.market.filter(id=>!ids.includes(id));P.st.push(...ids);const r0=g.rs;refillM(g);g.phase="place";g.fx={k:"take",ids,seat,rs:g.rs>r0};return true;}
  case "work":{if(g.phase!=="take")return false;P.work++;g.phase="place";g.fx={k:"work",seat};return true;}
- case "sdisc":{const i=P.st.indexOf(m.pid);if(i<0)return false;P.st.splice(i,1);g.disc.push(m.pid);P.brak++;g.fx={k:"sdisc",pid:m.pid,seat};return true;}
+ case "sdisc":{const i=P.st.indexOf(m.pid);if(i<0)return false;P.st.splice(i,1);g.disc.push(m.pid);const fr0=score(g,seat)<=0;if(!fr0)P.brak++;g.fx={k:"sdisc",pid:m.pid,seat,free:fr0};return true;}
  case "place":{if(g.phase!=="place"||g.placed>=MAXP||!P.st.includes(m.pid))return false;
   const t=targets(g,seat,m.pid).find(x=>x.slot===m.slot&&(m.layer==null?!x.rep:x.layer===m.layer));if(!t)return false;
   let d=P.doors[m.slot];if(!d){if(!P.hand.length)return false;const o=P.hand.includes(m.o)?m.o:P.hand[0];P.hand.splice(P.hand.indexOf(o),1);d=P.doors[m.slot]={o,L:EMPTYL()};}
@@ -585,7 +588,7 @@ const GOALS=[
  {n:"Еклектик",ic:"palette",d:"+3 за кожні завершені двері, де 3 і більше різних стилів",f:P=>finD(P).filter(d=>new Set(d.L.map(id=>PT(id).s)).size>=3).length*3},
  {n:"Пурист",ic:"star",d:"+3 за кожні завершені двері в одному стилі",f:P=>finD(P).filter(d=>new Set(d.L.map(id=>PT(id).s)).size===1).length*3},
  {n:"Перші в місті",ic:"base",d:"Хто першим завершив двері: +3",f:(P,i,g)=>g.first===i?3:0},
- {n:"Охайна майстерня",ic:"tray",d:"Без жодного браку й з порожнім лотком наприкінці: +3",f:P=>!P.brak&&!P.st.length?3:0},
+ {n:"Охайна майстерня",ic:"tray",d:"+1★ за кожну вільну клітинку лотка наприкінці гри",f:P=>Math.max(0,STMAX-P.st.length)},
  {n:"Готичні мандри",ic:"got",sty:"got",d:"Найбільше готичних деталей у завершених дверях: +5",maj:P=>cntS(P,"got"),v:5},
  {n:"Ренесансні майстри",ic:"ren",sty:"ren",d:"Найбільше деталей Ренесансу в завершених дверях: +5",maj:P=>cntS(P,"ren"),v:5}];
 const GFM=[s=>`${ic(s)}${ic(s)}${ic(s)}<i>найбільше</i>`];
@@ -594,10 +597,10 @@ function goalFm(gi){const G2=GOALS[gi];if(G2.sty)return GFM[0](G2.ic);return [nu
  `${ic("mod")}${ic("cls")}${ic("bar")}<i>на дверях</i>`,
  `${ic("cls")}${ic("cls")}${ic("cls")}${ic("cls")}<i>один стиль</i>`,
  `${ic("base")}<i>№1</i>`,
- `${ic("bin")}<i>0</i>${ic("tray")}<i>0</i>`][gi];}
-const GVAL=[5,5,5,5,4,3,3,3,3,5,5],GEACH=[0,0,0,0,0,1,1,0,0,0,0];
+ `${ic("tray")}<i>+1 за вільну</i>`][gi];}
+const GVAL=[5,5,5,5,4,3,3,3,1,5,5],GEACH=[0,0,0,0,0,1,1,0,1,0,0];
 function goalCards(){if(!G||!G.goals)return "";return `<div class="gcards">${G.goals.map(gi=>{const G2=GOALS[gi],who=G.seats.map((s,i)=>goalPts(G,gi,i)?seatAva(s,i):"").join("");
- return `<div class="gcard" tabindex="0" onclick="goalsModal()" title="${G2.n}: ${G2.d}"><span class="gic">${ic(G2.ic)}</span><span class="gtx"><b>${G2.n}</b><span class="gfm">${goalFm(gi)}</span></span><span class="gv">+${GVAL[gi]}${GEACH[gi]?"<small>кожні</small>":""}</span>${who?`<span class="gwho" title="Зараз отримали б">${who}</span>`:""}<span class="gtip">${G2.d}</span></div>`;}).join("")}</div>`;}
+ return `<div class="gcard" tabindex="0" onclick="goalsModal()" title="${G2.n}: ${G2.d}"><span class="gic">${ic(G2.ic)}</span><span class="gtx"><b>${G2.n}</b><span class="gfm">${goalFm(gi)}</span></span><span class="gv">+${GVAL[gi]}${GEACH[gi]?"<small>"+(gi===8?"кожна":"кожні")+"</small>":""}</span>${who?`<span class="gwho" title="Зараз отримали б">${who}</span>`:""}<span class="gtip">${G2.d}</span></div>`;}).join("")}</div>`;}
 function goalPts(g,gi,i){const G2=GOALS[gi],P=g.pl[i];if(G2.f)return G2.f(P,i,g);const vals=g.pl.map(G2.maj),mx=Math.max(...vals);return mx>0&&G2.maj(P)===mx?G2.v:0;}
 function ensemble(P){let e=0;for(const [a,b] of [[0,1],[1,2]]){const A=P.doors[a],B=P.doors[b];if(isDone(A)&&isDone(B)&&domS(A)===domS(B))e+=2;}return e;}
 function extras(g,i){const gl=(g.goals||[]).reduce((a,gi)=>a+goalPts(g,gi,i),0),en=ensemble(g.pl[i]);return {gl,en,tot:gl+en};}
@@ -610,7 +613,7 @@ function useVal(g,P,id,have){const p=PT(id);let best=-1.0;
   for(let k=n;k<NL;k++){if(!ACC[k].includes(p.t))continue;const req=reqOf(d,k);const al=have.some(h=>{const q=PT(h);return ACC[k].includes(q.t)&&(!req||q.s===req);});let v=req===p.s?3:1;if(k>n)v*=.8;if(al)v=v*.15-.3;best=Math.max(best,v);}
   for(let k=0;k<n;k++)if(ACC[k].includes(p.t)&&d.o>=0&&PT(d.L[k]).s!==ORD[d.o].req[k]&&p.s===ORD[d.o].req[k])best=Math.max(best,1.5);});if(best>0&&g.goals){if(g.goals.some(gi=>GOALS[gi].sty===p.s))best+=.4;if(g.goals.includes(6)&&P.doors.some(d=>d&&!isDone(d)&&d.L[0]!=null&&PT(d.L[0]).s===p.s))best+=.3;}return best;}
 function botOrder(g,seat){const P=g.pl[seat];if(g.otook||P.hand.length>=2||!g.om.length)return null;const empty=P.doors.some(d=>!d);if(!empty)return null;
- let best=g.om[0],bv=-1;for(const o of g.om){let v=0;ORD[o].req.forEach((s,k)=>{if(P.st.some(id=>PT(id).s===s&&ACC[k].includes(PT(id).t)))v++;});if(v>bv){bv=v;best=o;}}return {a:"order",o:best};}
+ let best=g.om[0],bv=-1;for(const o of g.om){let v=0;ORD[o].req.forEach((s,k)=>{if(P.st.some(id=>PT(id).s===s&&ACC[k].includes(PT(id).t)))v++;});if(v>bv){bv=v;best=o;}}if(bv<=0&&!g.mdisc&&cnt(g.od))return {a:"odisc"};return {a:"order",o:best};}
 function botTake(g,seat){const P=g.pl[seat];let best={a:"work"},bv=0.9;const seen=new Set(),fr=free(g,seat);
  for(const pid of g.market)for(const mode of ["s","t"]){const p=PT(pid),key=mode+(mode==="s"?p.s:p.t);if(seen.has(key))continue;seen.add(key);
   const ids=takeSet(g,pid,mode);if(ids.length>fr)continue;let v=0;const tmp=P.st.slice();ids.forEach(id=>{v+=useVal(g,P,id,tmp);tmp.push(id);});if(v>bv){bv=v;best={a:"take",pid,mode};}}
@@ -659,7 +662,7 @@ function afterFx(fx){scoreBumps();if(!fx)return;if(fx.k==="turn"&&TUT.step===3)T
  if(fx.k==="over")setTimeout(()=>fireworks(4),300);
  if(fx.rs)toast("Колода скінчилась — скинуті деталі перемішано назад");
  if(fx.k==="work")floatAt(document.getElementById("work"),"+1★");
- if(fx.k==="sdisc")floatAt(document.getElementById("bin"),"−1★");
+ if(fx.k==="sdisc")floatAt(document.getElementById("bin"),fx.free?"безкоштовно":"−1★");if(fx.k==="odisc")play("take");
  if(fx.k==="place"){const w=document.querySelector(`.wall[data-slot="${fx.slot}"]`);if(w){w.classList.remove("thump");void w.offsetWidth;w.classList.add("thump");}
   if(fx.done){floatAt(w,"+"+fx.pts+"★");const ctrl=G.seats[fx.seat].k==="local"||(NET.role==="guest"&&fx.seat===mySeat());if(ctrl)setTimeout(()=>postcard(fx.seat,fx.slot),550);else{const dd=G.pl[fx.seat].doors[fx.slot];toast(G.seats[fx.seat].n+" завершує двері: "+(dd&&dd.o>=0?VERD[matches(dd)][0]+" ":"")+"+"+fx.pts+"★");}}}
  if(fx.k==="turn"){const s=G.seats[G.cur];if(s.k==="local"&&G.seats.filter(x=>x.k==="local").length>1)passScreen();}
@@ -721,7 +724,8 @@ async function joinRoom(code,name){code=String(code).toLowerCase().replace(/[^a-
 function cardHTML(pid,src,extra){const p=PT(pid);return `<div class="card tilt ${extra||""}" style="--c:${STY[p.s].c}" data-pid="${pid}" data-drag="${src}:${pid}" tabindex="0" title="${TN[p.t]} · ${STY[p.s].n}"><div class="top">${ic(p.s)}${STY[p.s].n}</div><div class="shine"></div>${partImg(p)}<div class="lab">${ic(p.t)}${TN[p.t]}</div></div>`;}
 function seatAva(s,i){if(ARTM.ui&&ARTM.ui.has("ava"))return `<span class="ava img" style="background:${SEATC[i]}"><img src="art/ui/${s.k==="bot"?"bot":"ava"+(i%4)}.webp" alt="" draggable="false"></span>`;return `<span class="ava" style="background:${SEATC[i]}">${s.k==="bot"?ic("bot"):s.k==="net"?ic("net"):ic("user")}</span>`;}
 function chipsOf(o){return `<div class="chips">${o.req.map(s=>`<i style="background:${STY[s].c}"></i>`).join("")}</div>`;}
-function ocardHTML(oid,src){const o=ORD[oid];return `<div class="ocard" ${src?`data-drag="${src}:${oid}" data-oid="${oid}"`:""} onclick="${src?"":`showOrder(${oid})`}" tabindex="0" title="${esc(o.city+" · "+o.name)}">${orderPic(oid)}<div class="on">${esc(o.name)}${chipsOf(o)}</div></div>`;}
+function ocardHTML(oid,src){const o=ORD[oid];return `<div class="ocard" ${src?`data-drag="${src}:${oid}" data-oid="${oid}"`:""} onclick="${src?"":`showOrder(${oid})`}" tabindex="0" title="${esc(o.city+" · "+o.name)}">${orderPic(oid)}${stysOf(o)}<div class="on">${esc(o.name)}${chipsOf(o)}</div></div>`;}
+function stysOf(o){return `<div class="ostys">${SK.filter(k=>o.req.includes(k)).map(k=>`<span style="background:${STY[k].c}" title="${STY[k].n}">${ic(k)}</span>`).join("")}</div>`;}
 function stripHTML(d,slot,inModal){const nx=d?nextIdx(d):0;return `<div class="strip">`+LI.map(k=>{const id=d?d.L[k]:null,p=id!=null?PT(id):null,req=reqOf(d,k);
  const tIc=p?p.t:(k===2?(req?k3of(req):"glass"):TYPES[k]);const now=d&&!isDone(d)&&k===nx;const m=p&&req&&p.s===req;
  const st=p?(req?(m?'<span class="st y">✓</span>':`<span class="st n" title="Інший стиль: ${STY[p.s].n}">≈</span>`):'<span class="st y">✓</span>'):(now?'<span class="st" style="color:var(--brass)">◀</span>':'<span class="st" style="opacity:.4">·</span>');
@@ -738,7 +742,7 @@ function warnText(){if(!canAct()||VIEW!==G.cur)return "";const P=G.pl[G.cur],fr=
  if(!P.hand.length&&P.doors.some(d=>!d)&&!G.otook)return "Візьміть замовлення з трьох відкритих — без нього двері будуть «вільною реставрацією».";return "";}
 function hint(){const s=G.seats[G.cur];if(!canAct())return s.k==="bot"?esc(s.n)+" думає…":"Хід: "+esc(s.n);
  if(VIEW!==G.cur)return "Ви дивитеся чужий альбом";
- if(G.phase==="take")return "Крок 1: візьміть з крамниці увесь колір або весь тип, або підробіток. Нічого не підходить — скиньте в кошик увесь колір чи тип: це замінює «взяти», далі крок 2.";
+ if(G.phase==="take")return "Крок 1: візьміть з крамниці увесь колір або весь тип, або підробіток. Нічого не підходить — скиньте в кошик увесь колір чи тип (або оновіть вітрину замовлень), крамниця поповниться, і можна брати. Скид — один за хід.";
  return G.placed<MAXP?"Перетягніть деталь з лотка на двері або на рядок шару, щоб замінити":"Можна завершувати хід";}
 function render(){if(!G)return NET.role==="guest"?guestWait():lobbyRender();
  const before=snap();const n=G.seats.length;if(VIEW>=n)VIEW=G.cur;const P=G.pl[VIEW],my=canAct(),isCur=VIEW===G.cur;
@@ -748,9 +752,9 @@ function render(){if(!G)return NET.role==="guest"?guestWait():lobbyRender();
  h+=`<section class="panel"><div class="ptitle">Крамниця<span class="meta"><span title="Деталей у колоді">${ic("deck")}колода ${cnt(G.deck)}</span><span title="Скинуті деталі повернуться в колоду, коли вона скінчиться">${ic("recycle")}скинуто ${cnt(G.disc)}</span></span></div>
  <div class="shop"><div><div class="shelf">${G.market.map(id=>cardHTML(id,"m",(my&&G.phase==="take"?"":"off ")+hm(id)+(SELP===id?" sel":""))).join("")}</div>
  <div class="legend"><span><i style="box-shadow:0 0 0 3px var(--ok)"></i>підходить за типом</span><span><i style="background:var(--brass)"></i>★ тип і колір як у замовленні</span><span><i class="dimkey"></i>зараз нікуди</span></div></div>
- <div class="side"><div><div class="ptitle" style="font-size:16px;margin-bottom:8px">${ic("scroll")} Замовлення<span class="meta">${G.otook?"вже взято цього ходу":"1 за хід, у руці до "+HMAX}</span></div><div class="omkt">${G.om.map(o=>ocardHTML(o,"o")).join("")||'<span class="waitb">Замовлення скінчились</span>'}</div></div>
+ <div class="side"><div><div class="ptitle" style="font-size:16px;margin-bottom:8px">${ic("scroll")} Замовлення<span class="meta">${G.otook?"вже взято цього ходу":"1 за хід, у руці до "+HMAX}</span>${canAct()&&!G.mdisc&&!G.otook&&G.om.length&&cnt(G.od)?`<button class="odisc" onclick="act({a:'odisc'})" title="Покласти 3 відкриті замовлення під низ колоди й викласти нові. Після цього можна взяти одне. Один скид за хід — або крамниця, або замовлення.">${ic("bin")} Оновити</button>`:""}</div><div class="omkt">${G.om.map(o=>ocardHTML(o,"o")).join("")||'<span class="waitb">Замовлення скінчились</span>'}</div></div>
  <div class="tools"><button class="tool" id="work" onclick="act({a:'work'})" ${my&&G.phase==="take"?"":"disabled"}><b>${ic("hammer")}+1${ic("star")}</b>Підробіток<small>допомогти в іншій реставрації замість деталей</small></button>
- <div class="tool" id="bin" data-drop="bin" onclick="binClick()"><b>${ic("bin")}</b>Кошик<small>з крамниці — колір чи тип замість «взяти» · з лотка −1★</small></div></div>
+ <div class="tool" id="bin" data-drop="bin" onclick="binClick()"><b>${ic("bin")}</b>Кошик<small>з крамниці — колір чи тип, потім ще можна взяти · з лотка −1★ (при 0★ безкоштовно)</small></div></div>
  <div class="gwrap"><div class="ptitle" style="font-size:16px;margin-bottom:8px">${ic("star")} Цілі партії<span class="meta">для всіх · у кінці гри</span></div>${goalCards()}</div></div></div></section>`;
  const hs=id=>my&&isCur&&G.phase==="place"&&G.placed<MAXP?(hintStore(G,G.cur,id)||"dim"):"";
  h+=`<section class="panel"><div class="ptitle">${seatAva(G.seats[VIEW],VIEW)} Альбом: ${esc(G.seats[VIEW].n)}<span class="meta"><span>коло ${G.round}${G.endBy>=0?" · фінальне":""}</span><span title="Підробіток">${ic("hammer")}+${P.work}</span><span title="Брак">${ic("bin")}−${P.brak}</span></span></div>
@@ -789,7 +793,7 @@ document.addEventListener("pointercancel",()=>{if(DR&&DR.on)endDrag(DR);DR=null;
 function startDrag(){DR.on=true;document.querySelectorAll(".coach").forEach(e=>e.style.opacity=".25");play("pick");document.body.classList.add("dragging");const r=DR.el.getBoundingClientRect();DR.ox=DR.x-r.left;DR.oy=DR.y-r.top;const g=DR.el.cloneNode(true);g.classList.add("ghost");g.style.width=r.width+"px";g.style.height=r.height+"px";document.body.appendChild(g);DR.g=g;DR.el.classList.add("lift");
  const [k,v]=DR.src.split(":");DR.valid=validDrops(k,+v);document.querySelectorAll("[data-drop]").forEach(z=>{if(DR.valid.has(z.dataset.drop))z.classList.add("ok");});
  if(k==="m"){document.body.classList.add("dm");const p=PT(+v),fr=free(G,G.cur),ns=takeSet(G,+v,"s").length,nt=takeSet(G,+v,"t").length;
-  dock(`<div class="zone ${ns>fr?"full":""}" data-drop="take:s"><b><span style="background:${STY[p.s].c};width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff">${ic(p.s)}</span>×${ns}</b><small>${ns>fr?"не влізе — у лотку вільно "+fr:"взяти увесь колір «"+STY[p.s].n+"»"}</small></div><div class="zone ${nt>fr?"full":""}" data-drop="take:t"><b>${ic(p.t)}×${nt}</b><small>${nt>fr?"не влізе — у лотку вільно "+fr:"взяти всі «"+TN[p.t]+"»"}</small></div><div class="zone" data-drop="bin:s"><b>${ic("bin")}${ic(p.s)}×${ns}</b><small>${G.mdisc?"вже скидали цього ходу":"скинути увесь колір замість «взяти» — без штрафу"}</small></div><div class="zone" data-drop="bin:t"><b>${ic("bin")}${ic(p.t)}×${nt}</b><small>${G.mdisc?"вже скидали цього ходу":"скинути всі «"+TN[p.t]+"» замість «взяти» — без штрафу"}</small></div>`);}
+  dock(`<div class="zone ${ns>fr?"full":""}" data-drop="take:s"><b><span style="background:${STY[p.s].c};width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff">${ic(p.s)}</span>×${ns}</b><small>${ns>fr?"не влізе — у лотку вільно "+fr:"взяти увесь колір «"+STY[p.s].n+"»"}</small></div><div class="zone ${nt>fr?"full":""}" data-drop="take:t"><b>${ic(p.t)}×${nt}</b><small>${nt>fr?"не влізе — у лотку вільно "+fr:"взяти всі «"+TN[p.t]+"»"}</small></div><div class="zone" data-drop="bin:s"><b>${ic("bin")}${ic(p.s)}×${ns}</b><small>${G.mdisc?"вже скидали цього ходу":"скинути увесь колір — без штрафу, потім ще можна взяти"}</small></div><div class="zone" data-drop="bin:t"><b>${ic("bin")}${ic(p.t)}×${nt}</b><small>${G.mdisc?"вже скидали цього ходу":"скинути всі «"+TN[p.t]+"» — без штрафу, потім ще можна взяти"}</small></div>`);}
  else if(k==="o")dock(`<div class="zone" data-drop="hand"><b>${ic("scroll")}</b><small>${DR.valid.has("hand")?"взяти замовлення в руку":(G.otook?"замовлення вже взято цього ходу":"у руці вже "+HMAX)}</small></div>`);
  else dock(`<div class="zone" data-drop="bin" style="max-width:260px;justify-self:center"><b>${ic("bin")}</b><small>у кошик: −1★</small></div>`);
  document.querySelectorAll("#dock [data-drop]").forEach(z=>{if(!DR.valid.has(z.dataset.drop)&&!z.classList.contains("full"))z.style.opacity=".45";});}
@@ -851,9 +855,9 @@ function rules(){modal(`<h2>Як грати</h2>
 <p>${ic("palette")} <b>1 · Взяти.</b> Перетягніть картку з крамниці в лоток: ліва половина — <b>усі деталі цього кольору</b>, права — <b>усі деталі цього типу</b>. Якщо не влізе в лоток — гра попередить. Або ${ic("hammer")} <b>підробіток</b>: +1★.</p>
 <p>${ic("base")} <b>2 · Поставити до 3 деталей</b> з лотка на двері. Шари по черзі: Полотно → Фрамуга → Портал → Філенки → Фурнітура → Оздоблення. Рядок, що підсвічений ◀, — те, що потрібно зараз. Перетягніть деталь на вже заповнений рядок, щоб <b>замінити</b> її (стара йде у скид).</p>
 <p><b>Підсвітка:</b> зелена рамка — деталь підходить за типом; золота з ★ — і за типом, і за кольором замовлення.</p>
-<p>${ic("bin")} <b>Кошик.</b> Замість «взяти» можна безкоштовно скинути з крамниці увесь колір або весь тип — крамниця поповниться, і ви переходите до кроку 2. Скинуте з лотка — −1★. Коли колода скінчиться, скинуте перемішується назад.</p>
+<p>${ic("bin")} <b>Кошик.</b> Можна безкоштовно скинути з крамниці увесь колір або весь тип — крамниця поповниться, і після цього ще можна взяти деталі або піти на підробіток. Або натомість оновити вітрину замовлень: 3 відкриті йдуть під низ колоди, викладаються нові, і одне можна взяти. Скид — лише один за хід. Скинуте з лотка — −1★; очки не бувають нижче нуля, тож при 0★ скид з лотка безкоштовний. Коли колода скінчиться, скинуте перемішується назад.</p>
 <p>${ic("star")} <b>Очки за готові двері:</b> 1★ за кожну деталь, +1★ за деталь потрібного кольору на своєму місці, +3★ якщо всі шість правильні.</p>
-<p>${ic("palette")} <b>Цілі партії.</b> Щогри відкриваються 3 спільні цілі (зверху екрана) — бонуси в кінці. <b>Ансамбль дворика:</b> +2 за кожну пару сусідніх завершених дверей з однаковим переважаючим стилем.</p>
+<p>${ic("palette")} <b>Цілі партії.</b> Щогри відкриваються 4 спільні цілі (зверху екрана) — бонуси в кінці. <b>Ансамбль дворика:</b> +2 за кожну пару сусідніх завершених дверей з однаковим переважаючим стилем.</p>
 <p><b>Кінець:</b> коли хтось завершує треті двері, інші ходять ще по разу. Кожна деталь у лотку — −1★.</p>`,[["Зрозуміло",null]]);}
 function menu(){modal(`<h2>Меню</h2>${NET.role==="host"?`<p>Код кімнати: <b class="code" style="color:#a87b22">${esc(NET.code.toUpperCase())}</b></p>`:""}`,[["Продовжити",null],["Показати навчання",tutRestart],["Звірка листівок",()=>window.open(location.pathname+"#compare","_blank")],["Вийти в лобі",leave]]);}
 function leave(){clearTimeout(BOTT);clearInterval(NET.timer);clearTimeout(NET.rt);if(NET.role==="host")wsSend({t:"close"});const w=NET.ws;NET.leaving=true;try{if(w)w.close();}catch(e){}netBanner(null);lsSet("brami-host",null);lsSet("brami-guest",null);lsSet("brami-lobby",null);NET={role:null,code:"",myPeer:null,lobby:null,timer:null,ws:null,live:[]};G=null;try{localStorage.removeItem("brami3");history.replaceState(null,"",location.pathname);}catch(e){}lobbyRender();}
