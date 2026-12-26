@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .omkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ocard{background:var(--paper);color:var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3);position:relative;touch-action:none}
 .ocard .ws{display:block;width:100%;height:auto}
-.ostys{position:absolute;top:4px;right:4px;display:flex;flex-direction:column;gap:2px;pointer-events:none}.ostys span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 1.5px #fff8ec,0 1px 3px rgba(0,0,0,.4)}.ostys svg{width:12px;height:12px}
+.ocard .on{position:relative;z-index:2;background:var(--paper)}.ostys{display:flex;justify-content:center;gap:3px;margin:-15px 0 3px;pointer-events:none}.ostys span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 1.5px #fff8ec,0 1px 3px rgba(0,0,0,.4)}.ostys svg{width:12px;height:12px}
 .ocard .on{padding:5px 7px 7px;font-size:12px;font-weight:700;line-height:1.2}
 .chips{display:flex;gap:2px;margin-top:4px;width:100%}.chips i{flex:1;height:7px;border-radius:2px;display:block}
 .ocard.ok{box-shadow:0 0 0 3px var(--brass),0 4px 10px rgba(0,0,0,.3)}
@@ -154,8 +154,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 5px;b
 .plq{display:inline-block;background:#24508f;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;border:1px solid #fff;box-shadow:0 0 0 1px #24508f}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
 .legend span{display:flex;align-items:center;gap:6px}.legend i{width:16px;height:12px;border-radius:3px;display:inline-block}
-@media(max-width:600px){.logo{font-size:18px}.sn,.dd{display:none}.seat{padding-right:8px}.wrap{padding:8px 8px 0}.panel{padding:10px}.turn{margin:0 -8px}.hint{min-width:0;flex-basis:100%;order:3}}
-@media(min-width:900px) and (min-height:560px){
+@media(max-width:600px){.logo{font-size:18px}.seat .sn,.dd{display:none}.seat{padding-right:8px}.wrap{padding:8px 8px 0}.panel{padding:10px}.turn{margin:0 -8px}.hint{min-width:0;flex-basis:100%;order:3}}
+@media(min-width:1100px) and (min-height:560px){
  body.ingame{height:100vh;overflow:hidden}
  body.ingame #app{height:calc(100vh / var(--appz,1));zoom:var(--appz,1);display:flex;flex-direction:column}body.ingame .bar{flex:none}body.ingame .seats{flex-wrap:nowrap;overflow:hidden}
  .game{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:min(37%,560px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:10px;max-width:none}
@@ -185,9 +185,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 5px;b
  .game .tray{padding:6px;gap:6px}
  .game .hand{min-height:0;padding:0;gap:6px}.game .hand .ocard{width:74px}.game .hand .ocard .on{font-size:9.5px;padding:3px 4px 4px}
 }
-@media(min-width:900px) and (max-height:760px) and (min-height:560px){
+@media(min-width:1100px) and (max-height:760px) and (min-height:560px){
  .game .legend{display:none}.game .otitle small{display:none}.game .ptitle .meta{font-size:11px}
- .game .tray{grid-template-columns:repeat(10,minmax(0,62px))}.game .hand .ocard{width:62px}
+ .game .hand .ocard{width:62px}
 }
 /* замовлення: відкриті — малі зі збільшенням при наведенні, у руці — великі */
 .omkt{grid-template-columns:repeat(3,minmax(0,96px))}
@@ -195,17 +195,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 5px;b
 .omkt .ocard:first-child{transform-origin:top left}.omkt .ocard:last-child{transform-origin:top right}
 .omkt .ocard:hover,.omkt .ocard:focus-visible{transform:scale(2);z-index:30;box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .hand .ocard{width:140px}
-@media(min-width:900px) and (min-height:560px){
+@media(min-width:1100px) and (min-height:560px){
  .game>.panel:first-child{overflow:visible;position:relative;z-index:5}
  .game .omkt{grid-template-columns:repeat(3,minmax(0,78px))}
  .game .omkt .ocard:hover,.game .omkt .ocard:focus-visible{transform:scale(2.3)}
  .game .hand .ocard{width:108px}.game .hand .ocard .on{font-size:11.5px;padding:4px 6px 6px}
 }
-@media(min-width:900px) and (max-height:760px) and (min-height:560px){.game .hand .ocard{width:96px}}
+@media(min-width:1100px) and (max-height:760px) and (min-height:560px){.game .hand .ocard{width:96px}}
 .verd{text-align:center;margin:-4px 0 12px}
 .verd b{display:block;font:800 30px/1.1 Alegreya,serif;color:#7a5a12}
-.verd.v5 b{color:#b8860b;font-size:36px;text-shadow:0 2px 0 #f3dc9a}
-.verd.v4 b{color:#a06a12}.verd.v0 b,.verd.v1 b,.verd.v2 b{color:#6b5f50}
+.verd.v6 b{color:#b8860b;font-size:36px;text-shadow:0 2px 0 #f3dc9a}
+.verd.v4 b,.verd.v5 b{color:#a06a12}.verd.v0 b,.verd.v1 b,.verd.v2 b{color:#6b5f50}
 .verd small{display:block;color:#6b5f50;font-size:14px;margin-top:4px}
 .vst{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
 .vst span{color:#d8ccb4}.vst span .ic{width:30px;height:30px}
@@ -213,8 +213,6 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 5px;b
 @keyframes starpop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
 /* ===== вау-ефекти ===== */
 #fxc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:65}
-.lampglow{animation:flick 3.2s infinite}
-@keyframes flick{0%,100%{opacity:1}42%{opacity:.82}44%{opacity:1}47%{opacity:.7}50%{opacity:.95}78%{opacity:.88}}
 .turnban{position:fixed;left:0;right:0;top:38%;z-index:66;pointer-events:none;display:flex;justify-content:center}
 .turnban div{background:linear-gradient(90deg,transparent,rgba(16,32,28,.95) 18%,rgba(16,32,28,.95) 82%,transparent);color:var(--cream);font:800 40px/1 Alegreya,serif;padding:18px 120px;display:flex;align-items:center;gap:16px;border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);animation:ban 1.5s cubic-bezier(.2,.8,.2,1) forwards}
 .turnban .ava{width:46px;height:46px}.turnban .ava .ic{width:26px;height:26px}
@@ -231,15 +229,12 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 5px;b
 @keyframes sweep{to{left:120%}}
 .flash{position:fixed;inset:0;background:radial-gradient(circle,rgba(255,226,150,.55),transparent 70%);z-index:64;pointer-events:none;animation:flash .9s forwards}
 @keyframes flash{to{opacity:0}}
-.mbox .verd.v5{animation:shake .5s .2s}
+.mbox .verd.v6{animation:shake .5s .2s}
 @keyframes shake{20%{transform:rotate(-2deg) scale(1.05)}40%{transform:rotate(2deg) scale(1.05)}60%{transform:rotate(-1deg)}}
 /* ===== арт ===== */
 .ws{display:block}
 .wa{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:#2a1f17}
 .wa .wbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.wa .dw{position:absolute}
-.wa .dw img{position:absolute;object-fit:contain}.wa .dw img.b{object-fit:fill}
-.wa .dw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 img.ws{aspect-ratio:4/5;width:100%;object-fit:cover}
 .card img.part{object-fit:contain}
 .card img,.ws img,img.ws{pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -256,7 +251,7 @@ body.art-ui .tray .cell{border:none}
 .coverhero p{position:absolute;left:0;right:0;top:calc(5% + clamp(40px,7vw,86px));margin:0;text-align:center;color:#fff3d6;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 /* ===== компактний рядок шарів під стіною ===== */
 .lr .sh{display:none}
-@media(min-width:900px) and (min-height:560px){
+@media(min-width:1100px) and (min-height:560px){
  .game .door>.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px;min-height:46px;flex:none}
  .game .door>.strip .lr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 1px;border-radius:9px;border:2px solid var(--rc,#7a7064);background:rgba(255,255,255,.04);position:relative;min-height:40px}
  .game .door>.strip .lr .ic{width:16px;height:16px}
@@ -271,7 +266,7 @@ body.art-ui .tray .cell{border:none}
  .game .tray{padding:6px 8px}
  .game .hand .ocard{width:92px}
 }
-@media(min-width:900px) and (max-height:760px) and (min-height:560px){.game .hand .ocard{width:80px}.game .tray{grid-template-columns:repeat(10,minmax(0,56px))}}
+@media(min-width:1100px) and (max-height:760px) and (min-height:560px){.game .hand .ocard{width:80px}.game .tray{grid-template-columns:repeat(10,minmax(0,86px));justify-content:start}}
 .wa.v2{aspect-ratio:2/3}.wa.v2 .wbg{inset:auto;left:-16.667%;top:-18.519%;width:133.333%;height:118.519%;max-width:none}.v2d{position:absolute;left:5.556%;top:7.407%;width:88.889%;height:88.889%}.v2d img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .v2hole{position:absolute;left:15.28%;top:22.1%;width:69.44%;height:74.1%;background:linear-gradient(#2a1f17,#3a2a1e);border-radius:6px 6px 0 0;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
 .wa .wplq{position:absolute;left:4%;top:3%;z-index:3;font-size:clamp(9px,1.1vw,13px);padding:2px 8px}
@@ -288,7 +283,7 @@ body.art-ui .tray .cell{border:none}
 .legend .dimkey{display:inline-block;width:16px;height:12px;border-radius:3px;background:#9a948a;opacity:.6}
 .netban{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:80;background:#3a2a10;color:#ffe3a6;border:1px solid var(--brass);padding:9px 16px;border-radius:12px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 /* ===== телефон ===== */
-@media(max-width:899px){
+@media(max-width:1099px){
  .walls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
  .walls .door{flex:0 0 76%;scroll-snap-align:center}
  .door>.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px;min-height:46px}
@@ -307,7 +302,7 @@ body.art-ui .tray .cell{border:none}
  .legend{font-size:11px;gap:8px}
  .seats{gap:4px}.seat{min-height:36px}.ava{width:28px;height:28px}
 }
-@media(max-width:899px){body.art-ui .tray{background:linear-gradient(#e7dcc5,#d8c9ab);padding:10px;gap:8px;border-radius:16px}body.art-ui .tray .cell{border:2px dashed rgba(90,70,40,.3)}.turn .step{white-space:nowrap}}
+@media(max-width:1099px){body.art-ui .tray{background:linear-gradient(#e7dcc5,#d8c9ab);padding:10px;gap:8px;border-radius:16px}body.art-ui .tray .cell{border:2px dashed rgba(90,70,40,.3)}.turn .step{white-space:nowrap}}
 @media(max-width:420px){.turn .step:nth-child(3){display:none}.turn .btn{padding:8px 10px}}
 .gwrap{grid-column:1/-1}
 .game .side>:first-child{grid-column:1;grid-row:1}.game .side .tools{grid-column:2;grid-row:1/span 2}.game .gwrap{grid-column:1;grid-row:2}
@@ -324,17 +319,8 @@ body.art-ui .tray .cell{border:none}
 .gcard .gwho{position:absolute;top:-7px;right:-5px;display:flex;gap:2px}.gcard .gwho>*{transform:scale(.75)}
 .gcard .gtip{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#2a2119;color:#f3e6c8;font-size:12.5px;line-height:1.35;padding:8px 10px;border-radius:9px;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .15s;z-index:40}
 .gcard:hover .gtip,.gcard:focus-visible .gtip{opacity:1}.gcard:hover{transform:translateY(-1px)}
-.cmp{max-width:1100px;margin:16px auto}.cmprow{border-top:1px solid rgba(255,255,255,.12);padding:14px 0}.cmph{margin-bottom:8px}
-.cmp .pair figure{max-width:440px}.cmpres{position:relative}.cmpres .onion{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;border-radius:14px}
-.cmpres .dw,.cmpres .ws{pointer-events:none}.cmpres img[data-ly]{cursor:grab;touch-action:none;pointer-events:auto}.cbtn{font:600 13px system-ui;padding:7px 12px;border-radius:8px;border:1px solid #8a7752;background:#f6ead0;color:#2a2119;cursor:pointer}.cbtn.on,.cbtn.main{background:#d6a640;border-color:#d6a640}.cmpres img.cmpon{outline:2px dashed #ffd36b;outline-offset:-2px;filter:drop-shadow(0 0 6px rgba(255,211,107,.9))}
-.cmpbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:8px}.cmpbar label{display:flex;flex-direction:column;font-size:12px;gap:3px}.cmpbar input[type=number]{width:70px;font:inherit;padding:5px;border-radius:7px;border:1px solid #8a7752;background:#f6ead0;color:#2a2119}
-.cmplys{display:flex;gap:4px;flex-wrap:wrap}.btn.sm{padding:6px 10px;font-size:13px}.cmplys .btn.on{background:var(--brass);color:#2a2119}.onl{min-width:160px}.cmpsel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cmpsel label{display:flex;flex-direction:column;font-size:12px;gap:3px}.cmpsel select,.cmpsel input{font:inherit;padding:5px 7px;border-radius:7px;border:1px solid #8a7752;background:#f6ead0;color:#2a2119}
-.goalbar{display:flex;gap:6px;cursor:pointer;flex-wrap:wrap}
-.gchip{display:flex;align-items:center;gap:5px;background:rgba(214,166,64,.14);border:1px solid rgba(214,166,64,.45);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
-.gchip .ic{width:15px;height:15px}
 .grow{background:#efe6d2;border-radius:12px;padding:10px 12px;margin:8px 0}.grow b{display:flex;align-items:center;gap:6px}.grow small{display:block;color:#6b5f50;margin:2px 0 6px}
 .gnow{display:flex;gap:12px;flex-wrap:wrap}.gnow span{display:flex;align-items:center;gap:5px;font-weight:700}.gnow .ava{width:24px;height:24px}
-@media(max-width:1500px){.gchip{font-size:0;padding:7px;gap:0}.gchip .ic{width:18px;height:18px}}
 .coach{position:fixed;z-index:58;background:#fbf7ee;color:#2a241d;border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.5);border:2px solid var(--brass);animation:pop .3s;transition:opacity .2s}
 .coach b{font:800 18px Alegreya,serif;display:block}.coach p{margin:6px 0 10px;font-size:14px;line-height:1.4}
 .coach .cbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.coach .btn{min-height:38px;padding:7px 12px;font-size:14px}.coach .btn.alt{color:#2a241d;background:#ece3cf;border-color:#d8cbb0}.coach .cbtns span{margin-left:auto;font-size:12px;color:#8a7a66}
@@ -342,15 +328,39 @@ body.art-ui .tray .cell{border:none}
 .coach.down::before{top:-11px;border-right:0;border-bottom:0}.coach.up::before{bottom:-11px;border-left:0;border-top:0}
 .coach-hl{box-shadow:0 0 0 4px var(--brass),0 0 30px 6px rgba(214,166,64,.55)!important;border-radius:14px;animation:hlp 1.6s infinite}
 @keyframes hlp{50%{box-shadow:0 0 0 4px var(--brass),0 0 12px 2px rgba(214,166,64,.35)}}
+/* ===== версії правил, лічильник кіл, вкладки ===== */
+.verbox{margin:12px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:0 12px}.verbox summary{cursor:pointer;padding:12px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;list-style:none}.verbox summary::-webkit-details-marker{display:none}.verbox summary span{margin-left:auto;color:var(--brass);font-weight:700;font-size:13px}.verbox[open] summary span{display:none}
+.ver{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer}.ver small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.ver.on{border-color:var(--brass);background:rgba(214,166,64,.16)}.ver:last-child{margin-bottom:12px}
+.vlist{padding-left:20px;margin:8px 0}.vlist li{margin:6px 0}
+.rnd{font-weight:800;color:var(--brass);border:1px solid rgba(214,166,64,.5);border-radius:999px;padding:5px 12px;white-space:nowrap}.rnd.last{background:var(--brass);color:#2a241d}
+.card .lab .ls{display:none}.mtabs{display:none}
+@media(min-width:1100px) and (min-height:560px){
+ .game .card .top{height:calc(var(--minf)*1.6);font-size:var(--minf);padding:0 5px;gap:3px}.game .card .lab{height:calc(var(--minf)*1.75);font-size:var(--minf);padding:0 5px;gap:3px}.game .card .part{top:calc(var(--minf)*1.7);height:calc(100% - var(--minf)*3.6)}
+ .tight .game .card .top .ic,.tight .game .card .lab .ln{display:none}.tight .game .card .lab .ls{display:inline}.tight .game .card .top{justify-content:center}
+ .game .ocard .on,.game .hand .ocard .on{font-size:var(--minf);line-height:1.15}.game .tool small,.game .legend,.game .ptitle .meta,.game .side .ptitle .meta,.game .lower .ptitle .meta,.game .gtip,.game .door>.strip .emptyhint,.game .odisc,.game .otitle small{font-size:var(--minf)}
+ .game .otitle,.game .side .ptitle,.game .lower .ptitle{font-size:max(14px,var(--minf))!important}.game .turn .step{font-size:max(14px,var(--minf))}.game .gcard .gv small{font-size:calc(var(--minf)*.85)}.game .omkt .wplq,.game .hand .wplq{font-size:calc(var(--minf)*.8);padding:0 4px;left:3%}
+ .tight .game .card .top{letter-spacing:-.4px;padding:0}.tight .game .card .lab{letter-spacing:-.2px}
+ .game .gcard .gtx b{font-size:max(12.5px,var(--minf))}.game .turn .hint{font-size:max(14px,var(--minf))}.game .door>.strip .lr .sh{font-size:calc(var(--minf)*.9)}
+}
+@media(max-width:1099px),(max-height:559px){
+ .bar .rnd{display:none}.mtabs .rnd{align-self:center;font-size:13px;padding:5px 10px}.mtabs{display:grid;grid-template-columns:1fr 1fr;grid-auto-columns:auto;grid-auto-flow:column;gap:6px;position:sticky;top:0;z-index:7;padding:6px 8px;background:rgba(16,32,28,.96)}
+ .mtabs button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-weight:700;cursor:pointer}.mtabs button.on{background:var(--brass);color:#2a241d;border-color:var(--brass)}.mtabs span{display:flex;align-items:center;gap:3px;font-size:13px;opacity:.85}.mtabs span .ic{width:17px;height:17px}
+ .game[data-tab=shop] .palb,.game[data-tab=album] .pshop{display:none}
+}
+@media(min-width:700px) and (max-width:1099px){.walls{justify-content:center}.walls .door{flex:0 0 auto;width:min(calc(33.3% - 7px),max(170px,calc((100vh - 400px)*.66)))}.shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.lobbybar .logo{flex:1}
+@media(max-width:1099px){.door>.strip .lr{padding:3px 0}.door>.strip .lr .sh{text-overflow:clip;letter-spacing:-.3px;font-size:9px}.card .lab .ln{display:none}.card .lab .ls{display:inline}}
+@media(max-width:699px){
+ .shelf,body.art-ui .shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;row-gap:14px;padding:9% 5% 5%}.card .top{justify-content:center;font-size:10.5px;padding:0;letter-spacing:-.4px;height:19px}.card .top .ic{display:none}.card .lab{font-size:10.5px;padding:0 3px;gap:2px;height:22px;letter-spacing:-.2px}.card .lab .ic{width:13px;height:13px}.card .part{top:21px;height:calc(100% - 45px)}.card.perfect::after{width:17px;height:17px;font-size:10px;top:21px;right:3px}
+ .door>.strip .lr{padding:3px 0}.door>.strip .lr .sh{text-overflow:clip;letter-spacing:-.3px}
+ .bar{padding:8px 10px;gap:6px}.bar .logo{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis;margin:0}.bar .ibtn{width:40px;height:40px}.bar .rnd{padding:4px 9px;font-size:13px}
+ .ingame .bar .seats{order:9;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between}.ingame .bar .seat{flex:1 1 0;justify-content:center;padding-right:8px}
+ .walls .door{flex-basis:62%}.omkt{grid-template-columns:repeat(3,minmax(0,1fr))}.omkt .ocard:hover,.omkt .ocard:focus-visible{transform:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d0" stop-opacity=".38"/><stop offset=".55" stop-color="#fff3d0" stop-opacity="0"/><stop offset="1" stop-color="#1b120a" stop-opacity=".28"/></linearGradient>
-<radialGradient id="gGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-<linearGradient id="gLog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06b3c"/><stop offset=".6" stop-color="#7d5130"/><stop offset="1" stop-color="#5a3820"/></linearGradient>
-</defs></svg>
+<body class="art-ui">
 <div id="app"></div>
 <canvas id="fxc"></canvas>
 <div id="dock" class="dock hidden"></div>
@@ -361,12 +371,15 @@ const STY={got:{n:"Готика",c:"#3e4a5c"},ren:{n:"Ренесанс",c:"#7a4f
 const SK=["got","ren","bar","cls","mod","nar"],TYPES=["base","glass","portal","panel","fit","dec"],NL=TYPES.length,LI=TYPES.map((_,i)=>i),EMPTYL=()=>TYPES.map(()=>null);
 const TN={base:"Полотно",glass:"Фрамуга",portal:"Портал",panel:"Філенки",fit:"Фурнітура",dec:"Оздоблення"};
 const LN=TYPES.map(t=>TN[t]);
-const LH=["стулки дверей","засклене вікно над дверима","рама й арка навколо","панелі на стулках","ручки, калатала","декор над входом"];
+
 const ACC=TYPES.map(t=>[t]);
 /* колода: 6 стилів × 6 типів; копій кожної деталі: 2–3 гравці — по 3 (108), далі = кількість гравців (4→144); за хід — до 3 деталей */
 const COPIES=4,copiesFor=n=>Math.max(3,n),MAXP=3;
 const PARTS=[];SK.forEach(s=>TYPES.forEach(t=>{for(let c=0;c<COPIES;c++)PARTS.push({id:PARTS.length,t,s,c});}));
 const MK=10,STMAX=10,OM=3,HMAX=3;
+/* версії правил: 1 — класична (кінець, коли хтось завершив треті двері), 2 — «Реставрація» (точність важить більше, рівно 10 кіл) */
+const VNAME={1:"Версія 1 · класична",2:"Версія 2 · «Реставрація»"},ROUNDS2=10,BON2=[0,0,0,0,1,3,6];
+const roundsOf=g=>g.rv===2?ROUNDS2:30;
 const SEATC=["#d6a640","#5fb3d6","#e07a6a","#97c873"];
 const ORD=[
 {"city": "Одеса", "name": "Брама прибуткового будинку", "req": ["cls", "cls", "cls", "cls", "bar", "cls"], "desc": "Висока арка веде з вулиці в тінистий двір: важкі стулки, віялова фрамуга, левове калатало, а біля входу — чавунні колесовідбійники.", "fact": "Значну частину старої Одеси збудовано з місцевого вапняку-черепашнику. Його видобували просто під містом — так з’явилися одеські катакомби."},
@@ -381,7 +394,7 @@ const ORD=[
 {"city": "Київ", "name": "У дусі Городецького", "req": ["mod", "mod", "mod", "mod", "bar", "mod"], "desc": "Модерн із характером: вітраж, кована решітка і скульптурна деталь біля входу.", "fact": "Будинок з химерами (1901–1903) Владислав Городецький звів для себе; фасади вкриті скульптурами звірів і мисливськими сюжетами."},
 {"city": "Київ", "name": "Класицизм Подолу", "req": ["cls", "cls", "cls", "cls", "cls", "cls"], "desc": "Бездоганно пропорційні двері купецького будинку з фронтоном і замковим каменем.", "fact": "Після великої пожежі 1811 року Поділ відбудовували за новим регулярним планом, і багато споруд постали в стилі класицизму."},
 {"city": "Київ", "name": "Андріївська церква", "req": ["bar", "bar", "bar", "mod", "ren", "cls"], "desc": "Блакитно-золотий храм над Андріївським узвозом: пишні двері, ліпнина й позолота.", "fact": "Проєкт Бартоломео Растреллі 1748 року; будували церкву в 1749–1754 роках, а освятили лише 1767-го."},
-{"city": "Київ", "name": "Будинок з химерами", "req": ["mod", "mod", "mod", "bar", "nar", "mod"], "desc": "Двері дому на крутому схилі, де замість химер — бетонні звірі й мисливські трофеї.", "fact": "Владислав Городецький звів будинок у 1901–1902 роках. Назву дали скульптури Еліо Саля; за легендою, архітектор побився об заклад, що збудує дім на кручі."},
+{"city": "Київ", "name": "Будинок з химерами", "req": ["mod", "mod", "mod", "bar", "nar", "mod"], "desc": "Двері дому на крутому схилі, де замість химер — бетонні звірі й мисливські трофеї.", "fact": "Владислав Городецький звів будинок у 1901–1903 роках. Назву дали скульптури Еліо Саля; за легендою, архітектор побився об заклад, що збудує дім на кручі."},
 {"city": "Київ", "name": "Миколаївський костел", "req": ["got", "got", "got", "mod", "got", "got"], "desc": "Неоготичний портал зі стрільчастою аркою, вітражем і гострими фіалами.", "fact": "Костел будували в 1899–1909 роках. Городецький доопрацював проєкт: додав кругле вікно-розу і третю вежу."},
 {"city": "Чернігів", "name": "Будинок з пропильною різьбою", "req": ["nar", "nar", "nar", "nar", "nar", "nar"], "desc": "Дерев’яні двері під ажурною лиштвою: ромби, розетки, зубчасті карнизи.", "fact": "Для старого Чернігова характерні дерев’яні будинки кінця ХІХ — початку ХХ ст. з пропильним різьбленням на лиштвах і фронтонах."},
 {"city": "Чернігів", "name": "Бароковий вхід", "req": ["bar", "bar", "bar", "bar", "bar", "bar"], "desc": "Фігурні філенки, кольорове скло, калатало з левовою головою й маскарон.", "fact": "Чернігів зберіг визначні пам’ятки козацького бароко, зокрема Катерининську церкву початку XVIII ст. з фігурними фронтонами."},
@@ -403,9 +416,8 @@ const ORD=[
 {"city": "Жовква", "name": "Замкова брама", "req": ["got", "ren", "ren", "bar", "bar", "cls"], "desc": "В’їзна арка «ідеального міста» з бароковими дверима й класичним фронтоном.", "fact": "Замок будували в 1594–1606 роках; він мав типово серліанську в’їзну арку. Тут король Ян III Собеський святкував перемогу під Віднем."},
 {"city": "Свірж", "name": "Брама Свірзького замку", "req": ["bar", "got", "ren", "nar", "nar", "ren"], "desc": "Міст через рів веде до брами замку, що віддзеркалюється в озері.", "fact": "Замок уперше згадується в 1530 році. До в’їзної брами через рів веде міст, колись підйомний."},
 {"city": "Меджибіж", "name": "Брама Меджибізької фортеці", "req": ["ren", "ren", "ren", "nar", "got", "got"], "desc": "Рожевий камінь фортеці над злиттям двох річок і важка брама.", "fact": "Фортеця стоїть на злитті Південного Бугу й Бужка. У західній стіні XVI століття — укріплена брама з арковим мостом через сухий рів."},
-{"city": "Самар", "name": "Троїцький собор", "req": ["nar", "bar", "nar", "nar", "mod", "nar"], "desc": "Дерев’яні двері козацького собору, різьба і світла сосна.", "fact": "Собор збудували в 1775–1778 роках без жодного цвяха. Це єдиний у світі дев’ятибанний дерев’яний собор; його спорудив зодчий-самоук Яким Погрібняк."}
+{"city": "Самар", "name": "Троїцький собор", "req": ["nar", "bar", "nar", "nar", "mod", "nar"], "desc": "Дерев’яні двері козацького собору, різьба і світла сосна.", "fact": "Собор звів у 1775–1778 роках зодчий-самоук Яким Погрібняк — без жодного цвяха. Це єдиний у світі дев’ятибанний дерев’яний собор. У 1887–1888 роках його повністю перебудували, зберігши давній вигляд."}
 ];
-const WALLS={"Одеса":{bg:"#e8d29d",k:"rust",l:"#c7a868"},"Львів":{bg:"#d8a05a",k:"plaster",l:"#b8843f",c2:"#efe1c1",c3:"#9c8f7c"},"Київ":{bg:"#efdfae",k:"pilaster",l:"#d1bd86"},"Чернігів":{bg:"#7096b8",k:"planks",l:"#557c9f"},"Гуцульщина":{bg:"#8a5a32",k:"logs",l:"#5a3820"},"Полтава":{bg:"#f4f0e5",k:"tiles",l:"#dad3c1"},"Чернівці":{bg:"#e9c2b6",k:"stucco",l:"#cfa395"},"Харків":{bg:"#cfcac0",k:"rust",l:"#a8a296"},"Кам’янець":{bg:"#d6c6a2",k:"stone",l:"#a8987a"},"Луцьк":{bg:"#b8613f",k:"brick",l:"#8e4529"},"Ужгород":{bg:"#efe9dc",k:"plaster",l:"#d3cab8",c2:"#ffffff",c3:"#b9b2a4"},_:{bg:"#d7cdbb",k:"shabby",l:"#b9ad97"}};
 
 /* ================= ІКОНКИ ================= */
 const IC={portal:'<path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M8 21v-9a4 4 0 0 1 8 0v9"/><path d="M3 21h18"/>',got:'<path d="M6 21V10l6-7 6 7v11"/><path d="M9 21v-7l3-4 3 4v7"/>',ren:'<circle cx="12" cy="12" r="3"/><path d="M4 20V9a8 8 0 0 1 16 0v11M2 20h20"/>',base:'<path d="M6 21V7a6 6 0 0 1 12 0v14M4 21h16"/>',panel:'<rect x="6" y="3" width="12" height="18" rx="1"/><rect x="8.5" y="6" width="7" height="5"/><rect x="8.5" y="13" width="7" height="5"/>',glass:'<path d="M3 17a9 9 0 0 1 18 0Z"/><path d="M12 17V8M12 17 6 11.5M12 17l6-5.5"/>',fit:'<circle cx="12" cy="7" r="3"/><circle cx="12" cy="15" r="4.5"/>',dec:'<circle cx="12" cy="12" r="4"/><path d="M4 9c1-4 4-6 8-6s7 2 8 6M8 19l4 2.5 4-2.5"/>',
@@ -413,116 +425,16 @@ mod:'<path d="M6 20C6 10 10 5 19 4c-1 9-6 13-13 16Z"/><path d="M6 20l8-9"/>',cls
 star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" fill="currentColor"/>',hammer:'<path d="M13 4l7 7-2.5 2.5-7-7zM10.5 6.5 3 14l3.5 3.5L14 10"/>',bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',deck:'<rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 21h11V7"/>',recycle:'<path d="M7 19h10l-2-3M17 19l3-5M4 14l3-6 3 2M7 8l-2 4M14 5l3 5-3 1M17 10h-6"/>',end:'<path d="M5 12h13M13 6l6 6-6 6"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><circle cx="9.5" cy="13.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1.3" fill="currentColor"/><path d="M12 8V4M9 4h6"/>',net:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4.5-7 8-7s7 2 8 7"/>',book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/>',scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7M7 4a2 2 0 0 1 2 2v12M11 9h4M11 13h4"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',tray:'<path d="M3 13h5l2 3h4l2-3h5M3 13l3-8h12l3 8v6H3z"/>'};
 const ic=(n,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
-/* ================= ДВЕРІ ================= */
-const SH={rect:"M10 150V10H90V150Z",arch:"M10 150V50A40 40 0 0 1 90 50V150Z",seg:"M10 150V28Q50 4 90 28V150Z",trap:"M10 150V32L28 10H72L90 32V150Z"};
-const WOOD={mod:"#4b6040",cls:"#87572d",bar:"#672b22",nar:"#a26e3c"},STONE={mod:"#d8ceb6",cls:"#e6dfcf",bar:"#d9c194",nar:"#7d5c3c"};
-const BR="#d6a640",BRD="#8a6a1f",IR="#1d1d1d",PS='fill="rgba(255,255,255,.15)" stroke="rgba(0,0,0,.42)" stroke-width="1.2"';
-let CN=0;const f1=v=>v.toFixed(1);
-function spokes(cx,cy,r,a0,a1,st,col){let o="";for(let a=a0;a<a1;a+=st){const q=a*Math.PI/180;o+=`<line x1="${f1(cx-r*Math.cos(q))}" y1="${f1(cy-r*Math.sin(q))}" x2="${f1(cx+r*Math.cos(q))}" y2="${f1(cy+r*Math.sin(q))}" stroke="${col}"/>`;}return o;}
-function glass(s){
- if(s==="cls"){let o='<rect width="100" height="46" fill="#cfe2e6"/>';for(let a=0;a<=180;a+=22.5){const q=a*Math.PI/180;o+=`<line x1="50" y1="46" x2="${f1(50-60*Math.cos(q))}" y2="${f1(46-60*Math.sin(q))}" stroke="#f4f1e8" stroke-width="1.6"/>`;}return o+'<path d="M38 46A12 12 0 0 1 62 46Z" fill="#f4f1e8"/>';}
- if(s==="mod")return '<rect width="100" height="46" fill="#ecdcaa"/><g stroke="#2b2b2b" stroke-width=".8"><ellipse cx="50" cy="30" rx="6" ry="15" fill="#6f9b58" transform="rotate(-45 50 46)"/><ellipse cx="50" cy="30" rx="6" ry="15" fill="#4f80a6"/><ellipse cx="50" cy="30" rx="6" ry="15" fill="#d9973b" transform="rotate(40 50 46)"/><circle cx="50" cy="18" r="5" fill="#c2463a"/><path d="M10 40C26 20 34 42 48 12M90 30C80 24 74 36 66 20" fill="none"/></g>';
- if(s==="bar"){let o='<rect width="100" height="46" fill="#e2cc8e"/>',k=0;const C=["#b34a3a","#3f6f8f","#e0c060"];for(let y=14;y<=40;y+=12)for(let x=10;x<=90;x+=10)o+=`<path d="M${x} ${y-5}L${x+5} ${y}L${x} ${y+5}L${x-5} ${y}Z" fill="${C[k++%3]}" stroke="#5a3a1a" stroke-width=".6"/>`;return o;}
- let o="";const C=["#c0392b","#e8b84a","#3f7d4a","#f3ecd8"];for(let j=0;j<4;j++)for(let i=0;i<7;i++)o+=`<rect x="${8+i*12}" y="${j*12}" width="12" height="12" fill="${C[(i+j)%4]}" stroke="#2b2b2b" stroke-width=".8"/>`;return o;}
-function woodT(s,ws){let o=`<rect width="100" height="46" fill="${WOOD[ws]}"/><rect width="100" height="46" fill="rgba(0,0,0,.14)"/>`;
- if(s==="cls")o+=`<rect x="22" y="22" width="56" height="18" ${PS}/>`;else if(s==="mod")o+=`<path d="M18 42Q50 6 82 42Z" ${PS}/><circle cx="62" cy="32" r="3" ${PS}/>`;
- else if(s==="bar")o+=`<path d="M28 44A22 22 0 0 1 72 44Z" ${PS}/>`+spokes(50,44,22,30,180,30,"rgba(0,0,0,.4)");
- else for(const cx of [28,50,72])o+=`<circle cx="${cx}" cy="30" r="7" ${PS}/>`+spokes(cx,30,7,0,180,45,"rgba(0,0,0,.45)");return o;}
-function panels(s){let o="";for(const x of [14,53]){const w=33,cx=x+w/2;
- if(s==="cls")o+=`<rect x="${x+3}" y="54" width="${w-6}" height="38" ${PS}/><rect x="${x+3}" y="98" width="${w-6}" height="44" ${PS}/>`;
- else if(s==="mod"){o+=`<path d="M${x+4} 142V74Q${cx} 52 ${x+w-4} 74V142Z" ${PS}/>`;o+=x===14?`<circle cx="${cx}" cy="76" r="3.5" ${PS}/><path d="M${cx} 84V132" stroke="rgba(0,0,0,.35)"/>`:`<path d="M${x+8} 130Q${cx} 110 ${x+w-8} 126" fill="none" stroke="rgba(0,0,0,.35)"/>`;}
- else if(s==="bar")o+=`<path d="M${x+3} 92V66Q${x+3} 54 ${cx} 54Q${x+w-3} 54 ${x+w-3} 66V92Z" ${PS}/><rect x="${x+3}" y="98" width="${w-6}" height="44" ${PS}/><path d="M${cx} 106L${cx+9} 120L${cx} 134L${cx-9} 120Z" ${PS}/>`;
- else o+=`<rect x="${x+3}" y="54" width="${w-6}" height="88" ${PS}/><path d="M${cx} 60L${x+w-6} 98L${cx} 136L${x+6} 98Z" ${PS}/><circle cx="${cx}" cy="98" r="5" ${PS}/>`+spokes(cx,98,5,0,180,45,"rgba(0,0,0,.45)");}return o;}
-function fit(s){
- if(s==="cls")return `<circle cx="44" cy="100" r="2.8" fill="${BR}" stroke="${BRD}"/><circle cx="56" cy="100" r="2.8" fill="${BR}" stroke="${BRD}"/><rect x="55" y="105" width="2.2" height="5" rx="1" fill="${BRD}"/>`;
- if(s==="mod")return `<g fill="none" stroke="${BR}" stroke-width="2.6" stroke-linecap="round"><path d="M45 84C40 94 50 104 45 116"/><path d="M55 84C60 94 50 104 55 116"/></g>`;
- if(s==="bar"){let o="";for(const cx of [31,69])o+=`<circle cx="${cx}" cy="82" r="5.5" fill="${BR}" stroke="${BRD}"/><circle cx="${cx-2}" cy="81" r=".9" fill="${BRD}"/><circle cx="${cx+2}" cy="81" r=".9" fill="${BRD}"/><circle cx="${cx}" cy="92" r="5" fill="none" stroke="${BR}" stroke-width="2"/>`;return o;}
- return `<path d="M35 100H64q5 0 5 5" fill="none" stroke="${IR}" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="100" r="2.8" fill="${IR}"/>`+[[24,58],[76,58],[24,138],[76,138]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.4" fill="${IR}"/>`).join("");}
-function decIn(s){return s==="mod"?'<g fill="none" stroke="#1d1d1d" stroke-width="1.6"><path d="M8 44C24 18 36 42 50 12C64 42 76 18 92 44M50 12V44"/></g>':"";}
-function decOut(s){
- if(s==="cls")return '<path d="M-6 3L50 -16L106 3Z" fill="#ebe4d3" stroke="#a69a80" stroke-width="1.2"/><path d="M45 3H55L53.5 15H46.5Z" fill="#f2ecdf" stroke="#a69a80"/>';
- if(s==="mod")return '<path d="M50 4C40 -4 30 -3 20 6M50 4C60 -4 70 -3 80 6" fill="none" stroke="#3f5a35" stroke-width="1.8"/><ellipse cx="32" cy="-2" rx="5" ry="2.4" fill="#6f9b58" transform="rotate(-20 32 -2)"/><ellipse cx="68" cy="-2" rx="5" ry="2.4" fill="#6f9b58" transform="rotate(20 68 -2)"/><circle cx="50" cy="-4" r="6" fill="#d9973b" stroke="#7a4a1a"/><circle cx="50" cy="-4" r="2.5" fill="#c2463a"/>';
- if(s==="bar")return '<g stroke="#8a6a3a" stroke-width="1"><circle cx="50" cy="-5" r="11" fill="#c9a96a"/><circle cx="50" cy="-5" r="7" fill="#e8d6a8"/><circle cx="47.5" cy="-7" r="1" fill="#5a3a1a"/><circle cx="52.5" cy="-7" r="1" fill="#5a3a1a"/><path d="M47 -2Q50 0 53 -2" fill="none"/><path d="M8 6c-10-6-4-16 4-12c4 2 2 7-2 6M92 6c10-6 4-16-4-12c-4 2-2 7 2 6" fill="none" stroke-width="2"/></g>';
- let o='<g fill="#f1f3f5" stroke="#4f74a8" stroke-width="1"><rect x="-9" y="0" width="118" height="5"/>';for(let x=-9;x<109;x+=8)o+=`<path d="M${x} 0L${x+4} -8L${x+8} 0Z"/>`;
- o+='<rect x="-10" y="5" width="6" height="146"/><rect x="104" y="5" width="6" height="146"/>';for(let y=14;y<150;y+=14)o+=`<circle cx="-7" cy="${y}" r="1.8"/><circle cx="107" cy="${y}" r="1.8"/>`;return o+'<circle cx="50" cy="-12" r="4"/></g>';}
-/* L — масив об'єктів {t,s} або null */
-function doorInner(shape,L,ghost){const id="c"+(CN++),d=SH[shape],b=L[0];
- let o=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`;
- if(b)o+=`<path d="${d}" transform="translate(3 4)" fill="rgba(0,0,0,.3)"/><path d="${d}" fill="${WOOD[b.s]}" stroke="${STONE[b.s]}" stroke-width="9" stroke-linejoin="round"/>`;
- else o+=`<path d="${d}" fill="${ghost?"rgba(60,40,20,.28)":"#ece3d1"}" stroke="${ghost?"rgba(255,255,255,.55)":"#b3a184"}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
- o+=`<g clip-path="url(#${id})">`;
- if(b&&b.s!=="mod")for(let x=18;x<90;x+=9)o+=`<path d="M${x} 48V148" stroke="rgba(255,255,255,.07)" stroke-width="1.4"/>`;
- if(L[2])o+=L[2].t==="glass"?glass(L[2].s):woodT(L[2].s,b?b.s:"cls");
- if(b)o+='<rect y="44" width="100" height="3.5" fill="rgba(0,0,0,.4)"/><rect x="49" y="47" width="2" height="103" fill="rgba(0,0,0,.35)"/><rect y="146" width="100" height="4" fill="rgba(0,0,0,.25)"/>';
- if(L[1])o+=panels(L[1].s);if(L[3])o+=fit(L[3].s);if(L[4])o+=decIn(L[4].s);
- o+="</g>";if(b)o+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/>`;if(L[4])o+=decOut(L[4].s);return o;}
-const doorSVG=(shape,L,cls)=>`<svg viewBox="-12 -20 124 180" class="${cls||""}" aria-hidden="true">${doorInner(shape,L)}</svg>`;
-
-
-const PVB={base:"-14 -22 128 184",panel:"8 48 84 100",glass:"0 0 100 48",fit:"14 66 72 56",dec:"-14 -22 128 72"};
-function partSVG(p){const L=EMPTYL();L[TYPES.indexOf(p.t)]=p;let back="";
- if(p.t==="panel"||p.t==="fit")back='<rect x="0" y="0" width="100" height="150" fill="#b08a5e"/>';if(p.t==="dec")back='<rect x="-14" y="-22" width="128" height="72" fill="#e6dbc4"/>';if(p.t==="glass")back='<rect width="100" height="48" fill="#b08a5e"/>';
- let inner=doorInner("rect",L,false);if(p.t!=="base")inner=inner.replace(/<path d="M10 150V10H90V150Z" fill="#ece3d1"[^>]*\/>/,"");
- return `<svg viewBox="${PVB[p.t]}" class="part" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${back}${inner}</svg>`;}
-const k3of=s=>"glass";
 const ideal=o=>o.req.map((s,i)=>({t:TYPES[i],s}));
 
-/* ================= СТІНИ ================= */
-function wallPat(W){let o="";const L=W.l;
- switch(W.k){
- case "rust":for(let y=18,r=0;y<222;y+=18,r++){o+=`<line x1="0" y1="${y}" x2="200" y2="${y}" stroke="${L}" stroke-width="2.4"/>`;for(let x=r%2?20:0;x<200;x+=40)o+=`<line x1="${x}" y1="${y-18}" x2="${x}" y2="${y}" stroke="${L}" stroke-width="1.4"/>`;}break;
- case "plaster":o+=`<rect width="200" height="16" fill="${W.c2}"/>`;for(let x=4;x<200;x+=10)o+=`<rect x="${x}" y="16" width="5" height="5" fill="${W.c2}"/>`;o+=`<rect y="196" width="200" height="26" fill="${W.c3}"/><path d="M0 196H200" stroke="rgba(0,0,0,.25)"/>`;break;
- case "pilaster":for(const x of [4,174])o+=`<rect x="${x}" y="14" width="22" height="208" fill="#f6efd9"/><rect x="${x-3}" y="10" width="28" height="8" fill="#fffaf0"/><path d="M${x+5} 22V218M${x+11} 22V218M${x+17} 22V218" stroke="${L}"/>`;o+=`<rect width="200" height="10" fill="#fffaf0"/>`;break;
- case "planks":for(let y=8;y<222;y+=9)o+=`<line x1="0" y1="${y}" x2="200" y2="${y}" stroke="${L}" stroke-width="1.6"/>`;o+=`<rect x="2" y="0" width="12" height="222" fill="#f2f4f6"/>`+[30,70,110,150,190].map(y=>`<circle cx="8" cy="${y}" r="3" fill="none" stroke="#4f74a8"/>`).join("");break;
- case "logs":for(let y=0;y<222;y+=20)o+=`<rect y="${y}" width="200" height="20" fill="url(#gLog)"/><line x1="0" y1="${y+19.5}" x2="200" y2="${y+19.5}" stroke="#3d2614"/><circle cx="4" cy="${y+10}" r="9" fill="#c79a66" stroke="#5a3820"/><circle cx="4" cy="${y+10}" r="4" fill="none" stroke="#8a5f38"/><circle cx="196" cy="${y+10}" r="9" fill="#c79a66" stroke="#5a3820"/><circle cx="196" cy="${y+10}" r="4" fill="none" stroke="#8a5f38"/>`;break;
- case "tiles":for(let x=0;x<200;x+=20)o+=`<rect x="${x}" y="12" width="20" height="20" fill="${x%40?"#2f6f86":"#e8f0e8"}" stroke="#fff"/><path d="M${x+10} 14L${x+18} 22L${x+10} 30L${x+2} 22Z" fill="${x%40?"#e8c04a":"#3f8a55"}"/>`;o+=`<rect y="200" width="200" height="22" fill="#cfc6b2"/>`;break;
- case "stucco":for(let x=0;x<200;x+=40)o+=`<path d="M${x+4} 14Q${x+20} 34 ${x+36} 14" fill="none" stroke="#fff" stroke-width="3"/><circle cx="${x+4}" cy="14" r="3" fill="#fff"/>`;o+=`<rect width="200" height="10" fill="#fff6f2"/><rect y="198" width="200" height="24" fill="#d6aa9c"/>`;break;
- case "brick":for(let y=0,r=0;y<222;y+=8,r++){o+=`<line x1="0" y1="${y}" x2="200" y2="${y}" stroke="${L}" stroke-width="1.2"/>`;for(let x=r%2?8:0;x<200;x+=16)o+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+8}" stroke="${L}"/>`;}break;
- case "stone":[[0,0,38,30],[38,0,52,24],[90,0,40,34],[130,0,70,28],[0,30,30,40],[160,28,40,44],[0,70,26,50],[170,72,30,46],[0,120,32,44],[166,118,34,50],[0,164,40,58],[160,168,40,54]].forEach(r=>o+=`<rect x="${r[0]+1}" y="${r[1]+1}" width="${r[2]-2}" height="${r[3]-2}" rx="4" fill="rgba(255,255,255,.12)" stroke="${L}" stroke-width="1.6"/>`);break;
- default:o+=`<path d="M150 150h34v10h-34zM156 160h34v10h-34zM150 170h30v10h-30z" fill="#b5694a" stroke="#8a4a32"/><path d="M146 144c10-6 40-4 48 4l-4 40c-12 6-36 4-46-2z" fill="none" stroke="${L}" stroke-width="2"/>`;}
- return o;}
-const POT='<path d="M168 222h20l-3 -18h-14z" fill="#b5562f" stroke="#6e3218"/><g fill="#3f7d4a"><ellipse cx="172" cy="200" rx="6" ry="3" transform="rotate(-30 172 200)"/><ellipse cx="184" cy="199" rx="6" ry="3" transform="rotate(30 184 199)"/><ellipse cx="178" cy="194" rx="3" ry="6"/></g><g fill="#d9403a"><circle cx="172" cy="192" r="3.4"/><circle cx="182" cy="190" r="3.4"/><circle cx="177" cy="186" r="3"/></g>';
-function leaf5(cx,cy,r,col){let o="";for(const a of [-70,-35,0,35,70])o+=`<ellipse cx="${cx}" cy="${cy-r}" rx="${r*.3}" ry="${r}" fill="${col}" transform="rotate(${a} ${cx} ${cy})"/>`;return o;}
-function cityX(c){switch(c){
- case "Одеса":return [28,172].map(x=>`<path d="M${x-8} 222Q${x-9} 200 ${x} 194Q${x+9} 200 ${x+8} 222Z" fill="#3b3d3f" stroke="#1f2022"/><ellipse cx="${x}" cy="195" rx="4.5" ry="2" fill="#6a6d70"/>`).join("")+leaf5(186,30,16,"#4f8a3c")+leaf5(170,10,12,"#5f9a48");
- case "Львів":return `<circle cx="176" cy="48" r="15" fill="#e9dcc0" stroke="#9c8f7c" stroke-width="2"/><circle cx="176" cy="48" r="10" fill="#c9a96a"/><circle cx="176" cy="49" r="6" fill="#e8d6a8"/><circle cx="174" cy="47" r="1" fill="#5a3a1a"/><circle cx="178" cy="47" r="1" fill="#5a3a1a"/><path d="M174 52q2 1.5 4 0" stroke="#5a3a1a" fill="none"/>`+POT;
- case "Київ":return leaf5(178,26,18,"#3e7a3e")+leaf5(196,48,13,"#4a8a46")+[[164,40],[190,62]].map(p=>`<path d="M${p[0]-4} ${p[1]}L${p[0]} ${p[1]-16}L${p[0]+4} ${p[1]}Z" fill="#fff" stroke="#e8c9c9"/><circle cx="${p[0]}" cy="${p[1]-6}" r="1.3" fill="#e67d8e"/>`).join("")+POT;
- case "Чернігів":return `<rect x="172" y="64" width="24" height="74" fill="#f2f4f6" stroke="#4f74a8" stroke-width="1.5"/><path d="M172 64l24 37M196 64l-24 37M172 101l24 37M196 101l-24 37" stroke="#4f74a8"/><path d="M180 222V170" stroke="#3f7d4a" stroke-width="3"/><ellipse cx="176" cy="196" rx="7" ry="3" fill="#3f7d4a" transform="rotate(-30 176 196)"/>`+Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<ellipse cx="${f1(180+11*Math.cos(a))}" cy="${f1(164+11*Math.sin(a))}" rx="5" ry="2.4" fill="#f2c230" transform="rotate(${i*30} ${f1(180+11*Math.cos(a))} ${f1(164+11*Math.sin(a))})"/>`;}).join("")+'<circle cx="180" cy="164" r="7" fill="#5a3a1a"/>';
- case "Гуцульщина":{let o='<rect y="24" width="200" height="12" fill="#f3ead6"/>';for(let x=0;x<200;x+=12)o+=`<path d="M${x} 36L${x+6} 26L${x+12} 36Z" fill="${(x/12)%2?"#b3262a":"#1f1f1f"}"/>`;return o+`<circle cx="176" cy="66" r="12" fill="#c79a66" stroke="#5a3820" stroke-width="1.5"/>`+spokes(176,66,12,0,180,30,"#5a3820")+POT;}
- case "Полтава":return `<path d="M182 222V120" stroke="#4f7d3f" stroke-width="3"/>`+[130,146,162,178,194].map((y,i)=>`<circle cx="${i%2?188:176}" cy="${y}" r="7" fill="${["#e46aa0","#f08bb8","#d94f8a","#f3a2c6","#e46aa0"][i]}"/><circle cx="${i%2?188:176}" cy="${y}" r="2" fill="#f7e27a"/>`).join("")+[150,186].map(y=>`<ellipse cx="190" cy="${y}" rx="8" ry="4" fill="#4f7d3f"/>`).join("");
- case "Чернівці":return `<circle cx="176" cy="56" r="13" fill="#fff6f2" stroke="#cfa395" stroke-width="2"/><path d="M164 56q12 14 24 0" fill="none" stroke="#7fae6c" stroke-width="3"/><circle cx="176" cy="54" r="4" fill="#e8b0a0"/>`+POT;
- case "Харків":return `<rect x="170" y="20" width="22" height="196" fill="#ecebe6"/><path d="M175 26V212M181 26V212M187 26V212" stroke="#c9c6bd"/><rect x="166" y="14" width="30" height="10" fill="#f7f6f2" stroke="#b9b4aa"/><path d="M168 24q4 6 8 0M184 24q4 6 8 0" stroke="#b9b4aa" fill="none"/>`;
- case "Кам’янець":return `<rect x="172" y="56" width="16" height="44" rx="2" fill="#c8b48c" stroke="#8a7a5a"/><rect x="178" y="62" width="4" height="32" fill="#2a2420"/>`+Array.from({length:14},(_,i)=>`<ellipse cx="${6+i*6}" cy="${4+(i%3)*4}" rx="4" ry="2.6" fill="${i%2?"#5f8f45":"#4a7a38"}" transform="rotate(${i*25} ${6+i*6} ${4+(i%3)*4})"/>`).join("")+POT;
- case "Луцьк":{let o="";for(let x=0;x<200;x+=20)o+=`<rect x="${x+10}" y="0" width="10" height="10" fill="#1c362f" opacity=".85"/>`;return o+`<path d="M170 110V74Q180 56 190 74V110Z" fill="#5a2a18" stroke="#3d1a0e"/>`+POT;}
- case "Ужгород":return `<path d="M200 6C180 14 168 10 150 26M178 12C176 24 184 32 180 44" stroke="#5a3a2a" stroke-width="3" fill="none"/>`+[[156,22],[164,16],[172,24],[184,10],[190,20],[178,36],[182,46],[196,30],[166,30]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${4+i%2}" fill="${i%3?"#f6b8c8":"#f9d3de"}"/>`).join("")+[[150,70],[166,110],[60,40],[140,150]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="2.4" ry="1.4" fill="#f6b8c8" transform="rotate(30 ${p[0]} ${p[1]})"/>`).join("")+POT;
- default:return c?POT:"";}}
-function wallSVG0(city,shape,L,ghost){const W=WALLS[city]||WALLS._;
- let o=`<svg viewBox="0 0 200 250" class="ws" aria-hidden="true"><rect width="200" height="250" fill="${W.bg}"/>${wallPat(W)}`;
- o+=`<path d="M22 58h10" stroke="#2a2a2a" stroke-width="2"/><path d="M30 52v12" stroke="#2a2a2a" stroke-width="2"/><circle class="lampglow" cx="26" cy="76" r="18" fill="url(#gGlow)"/><path d="M20 66h12l-2 18h-8z" fill="#ffd98a" stroke="#2a2a2a" stroke-width="1.6"/><path d="M19 66l7-5 7 5" fill="#2a2a2a"/>`;
- o+=`<rect y="222" width="200" height="28" fill="#7d766b"/>`;for(let r=0;r<2;r++)for(let x=(r?6:0);x<200;x+=13)o+=`<ellipse cx="${x}" cy="${229+r*12}" rx="6" ry="4.5" fill="#968e81" stroke="#5f594f"/>`;
- o+=`<rect x="40" y="216" width="120" height="8" rx="1" fill="#bdb3a1" stroke="#857b6b"/>`+cityX(city);
- o+=`<svg x="36" y="32" width="128" height="186" viewBox="-12 -20 124 180">${doorInner(shape,L,ghost)}</svg>`;
- o+=`<rect width="200" height="250" fill="url(#gLight)" pointer-events="none"/>`;
- if(city)o+=`<g><rect x="8" y="${city==="Гуцульщина"?40:8}" width="${city.length*6.2+12}" height="15" rx="2.5" fill="#24508f" stroke="#fff" stroke-width="1.3"/><text x="14" y="${city==="Гуцульщина"?51:19}" font-size="9.5" font-weight="700" fill="#fff" font-family="Golos Text,sans-serif">${city}</text></g>`;
- return o+"</svg>";}
-
-
-/* ================= АРТ (картинки з /art, якщо є) ================= */
-let ARTM={parts:[],walls:{},cards:[],ps:new Set(),cs:new Set(),ui:new Set()};
-const CITYKEY={"Одеса":"odesa","Львів":"lviv","Київ":"kyiv","Чернігів":"chernihiv","Гуцульщина":"hutsul","Полтава":"poltava","Чернівці":"chernivtsi","Харків":"kharkiv","Кам’янець":"kamianets","Луцьк":"lutsk","Ужгород":"uzhhorod"};
-try{fetch("art/manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;ARTM=m;ARTM.ps=new Set(m.parts||[]);ARTM.cs=new Set(m.cards||[]);ARTM.ui=new Set(m.ui||[]);document.body.classList.toggle("art-ui",ARTM.ui.has("table"));if(location.hash==="#compare")compareTool();else if(G)render();else if(!NET.role)lobbyRender();}).catch(()=>{});}catch(e){}
-const AK=p=>p.t+"_"+p.s;
-const LAYOUT={0:[0,0,100,100],2:[0,0,100,21],1:[8,24,84,72],3:[36,46,28,22],4:[4,-19,92,21]};
-let CMPLAY=null;/* правки розташування зі сторінки звірки (лише там) */
-function layQ(p,i){const k=AK(p);return (CMPLAY&&CMPLAY[k])||(ARTM.layout&&ARTM.layout[k])||LAYOUT[i];}
+/* ================= АРТ (public/art) ================= */
 function partImg(p){return `<img class="part" src="art/v2/T/${p.t}_${p.s}.webp" alt="" draggable="false">`;}
 /* v2: «прозорі карти» — 6 шарів 1024×1536 в одній точці на стіні 1536×2048 (карта дверей у 256,448) */
 const WALL2={"Київ":"kyiv","Львів":"lviv","Батурин":"baturyn","Чернігів":"chernihiv","Харків":"kharkiv","Полтава":"poltava","Самар":"samar"};
-function wallSVG(city,shape,L){const lay=LI.filter(i=>L[i]).map(i=>`<img src="art/v2/L/${L[i].t}_${L[i].s}.webp" alt="" draggable="false">`).join("");
+function wallSVG(city,L){const lay=LI.filter(i=>L[i]).map(i=>`<img src="art/v2/L/${L[i].t}_${L[i].s}.webp" alt="" draggable="false">`).join("");
  return `<div class="ws wa v2"><img class="wbg" src="art/v2/${WALL2[city]?"W/"+WALL2[city]:"wall"}.webp" alt="" draggable="false">${city?`<span class="plq wplq">${city}</span>`:""}${L.some(x=>x)?"":'<div class="v2hole"></div>'}<div class="v2d">${lay}</div></div>`;}
-function orderPic(oid){const o=ORD[oid];return wallSVG(o.city,"",ideal(o));}
-function protoPic(oid){return "";}
-function pairHTML(left,lcap,right,rcap){return right?`<div class="pair"><figure>${left}<figcaption>${lcap}</figcaption></figure><figure>${right}<figcaption>${rcap}</figcaption></figure></div>`:`<div class="big">${left}</div>`;}
+function orderPic(oid){const o=ORD[oid];return wallSVG(o.city,ideal(o));}
+function pairHTML(left,lcap,right,rcap){return `<div class="pair"><figure>${left}<figcaption>${lcap}</figcaption></figure><figure>${right}<figcaption>${rcap}</figcaption></figure></div>`;}
 /* ================= РУШІЙ ================= */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const PT=id=>PARTS[id];
@@ -530,11 +442,11 @@ const isDone=d=>!!d&&d.L.every(x=>x!=null);
 const nextIdx=d=>d.L.findIndex(x=>x==null);
 const cnt=v=>typeof v==="number"?v:v.length;
 const reqOf=(d,k)=>d&&d.o>=0?ORD[d.o].req[k]:null;
-function mkGame(seats){const g={seats,cur:0,phase:"take",placed:0,mdisc:false,otook:false,market:[],deck:shuffle(PARTS.filter(p=>p.c<copiesFor(seats.length)).map(p=>p.id)),disc:[],od:shuffle(ORD.map((_,i)=>i)),om:[],
+function mkGame(seats,rv){const g={rv:rv===2?2:1,seats,cur:0,phase:"take",placed:0,mdisc:false,otook:false,market:[],deck:shuffle(PARTS.filter(p=>p.c<copiesFor(seats.length)).map(p=>p.id)),disc:[],od:shuffle(ORD.map((_,i)=>i)),om:[],
  pl:seats.map(()=>({doors:[null,null,null],st:[],hand:[],work:0,brak:0})),endBy:-1,left:-1,trig:false,over:false,seq:0,fx:null,round:1,rs:0,first:null,goals:shuffle(GOALS.map((_,i)=>i)).slice(0,4),v:2};
  g.pl.forEach(p=>{if(g.od.length)p.hand.push(g.od.pop());});
- /* компенсація за чергу ходу: пізнішим гравцям — Основа під їхнє замовлення та зірки */
- const n=seats.length;g.pl.forEach((P,i)=>{P.hc=0;if(!i)return;const want=P.hand.length?ORD[P.hand[0]].req[0]:null;let k=g.deck.findIndex(id=>PT(id).t==="base"&&(!want||PT(id).s===want));if(k<0)k=g.deck.findIndex(id=>PT(id).t==="base");if(k>=0){P.st.push(g.deck.splice(k,1)[0]);P.hcBase=P.st[P.st.length-1];}P.hc=n===2?1:Math.max(0,i-1);});
+ /* версія 1: компенсація за чергу ходу — Полотно під замовлення та зірки. У версії 2 ходів у всіх порівну, тож компенсації немає */
+ const n=seats.length;g.pl.forEach((P,i)=>{P.hc=0;if(!i||g.rv===2)return;const want=P.hand.length?ORD[P.hand[0]].req[0]:null;let k=g.deck.findIndex(id=>PT(id).t==="base"&&(!want||PT(id).s===want));if(k<0)k=g.deck.findIndex(id=>PT(id).t==="base");if(k>=0){P.st.push(g.deck.splice(k,1)[0]);P.hcBase=P.st[P.st.length-1];}P.hc=n===2?1:Math.max(0,i-1);});
  refillO(g);refillM(g);return g;}
 function drawP(g){if(!g.deck.length){if(!g.disc.length)return null;g.deck=shuffle(g.disc);g.disc=[];g.rs++;}return g.deck.pop();}
 function refillM(g){while(g.market.length<MK){const c=drawP(g);if(c==null)break;g.market.push(c);}}
@@ -542,9 +454,10 @@ function refillO(g){while(g.om.length<OM&&Array.isArray(g.od)&&g.od.length)g.om.
 function takeSet(g,pid,mode){const p=PT(pid);return g.market.filter(id=>mode==="s"?PT(id).s===p.s:PT(id).t===p.t);}
 const free=(g,seat)=>STMAX-g.pl[seat].st.length;
 function targets(g,seat,pid){const P=g.pl[seat],p=PT(pid),res=[];
- P.doors.forEach((d,i)=>{if(!d){if(p.t==="base"&&P.hand.length)res.push({slot:i,layer:0});return;}if(isDone(d))return;const n=nextIdx(d);
+ P.doors.forEach((d,i)=>{if(!d){if(p.t==="base"&&P.hand.length)res.push({slot:i,layer:0});return;}if(isDone(d)){/* версія 2: у готових дверях можна замінити деталь чужого стилю на потрібну */if(d.r===2)for(let k=0;k<NL;k++)if(ACC[k].includes(p.t)&&PT(d.L[k]).s!==ORD[d.o].req[k]&&p.s===ORD[d.o].req[k])res.push({slot:i,layer:k,rep:true});return;}
+  const n=nextIdx(d);
   if(ACC[n].includes(p.t))res.push({slot:i,layer:n});for(let k=0;k<n;k++)if(ACC[k].includes(p.t))res.push({slot:i,layer:k,rep:true});});return res;}
-function doorScore(d){if(!isDone(d))return 0;let s=0,m=0;d.L.forEach((id,i)=>{s++;if(d.o>=0&&PT(id).s===ORD[d.o].req[i]){s++;m++;}});return s+(m===NL?3:0);}
+function doorScore(d){if(!isDone(d))return 0;const m=matches(d);return d.r===2?m*2+BON2[m]:NL+m+(m===NL?3:0);}
 function matches(d){return d.o<0?0:d.L.filter((id,i)=>id!=null&&PT(id).s===ORD[d.o].req[i]).length;}
 function score(g,i){const P=g.pl[i];return Math.max(0,P.doors.reduce((a,d)=>a+doorScore(d),0)+P.work+(P.hc||0)-P.brak-(g.over?P.st.length:0)+(g.over&&typeof extras==="function"?extras(g,i).tot:0));}
 function apply(g,seat,m){if(!g||g.over||seat!==g.cur||!m)return false;const P=g.pl[seat];
@@ -558,20 +471,23 @@ function apply(g,seat,m){if(!g||g.over||seat!==g.cur||!m)return false;const P=g.
  case "sdisc":{const i=P.st.indexOf(m.pid);if(i<0)return false;P.st.splice(i,1);g.disc.push(m.pid);const fr0=score(g,seat)<=0;if(!fr0)P.brak++;g.fx={k:"sdisc",pid:m.pid,seat,free:fr0};return true;}
  case "place":{if(g.phase!=="place"||g.placed>=MAXP||!P.st.includes(m.pid))return false;
   const t=targets(g,seat,m.pid).find(x=>x.slot===m.slot&&(m.layer==null?!x.rep:x.layer===m.layer));if(!t)return false;
-  let d=P.doors[m.slot];if(!d){if(!P.hand.length)return false;const o=P.hand.includes(m.o)?m.o:P.hand[0];P.hand.splice(P.hand.indexOf(o),1);d=P.doors[m.slot]={o,L:EMPTYL()};}
-  const old=d.L[t.layer];if(old!=null)g.disc.push(old);d.L[t.layer]=m.pid;P.st.splice(P.st.indexOf(m.pid),1);g.placed++;
+  let d=P.doors[m.slot];if(!d){if(!P.hand.length)return false;const o=P.hand.includes(m.o)?m.o:P.hand[0];P.hand.splice(P.hand.indexOf(o),1);d=P.doors[m.slot]={o,L:EMPTYL()};if(g.rv===2)d.r=2;}
+  const was=isDone(d),ps=was?doorScore(d):0,old=d.L[t.layer];if(old!=null)g.disc.push(old);d.L[t.layer]=m.pid;P.st.splice(P.st.indexOf(m.pid),1);g.placed++;
   g.fx={k:"place",pid:m.pid,seat,slot:m.slot,layer:t.layer,rep:old!=null};
-  if(isDone(d)){g.fx.done=true;g.fx.pts=doorScore(d);if(g.first==null)g.first=seat;if(g.endBy<0&&P.doors.every(isDone)){g.endBy=seat;g.left=g.seats.length-1;}}return true;}
+  if(was)g.fx.up=doorScore(d)-ps;else if(isDone(d)){g.fx.done=true;g.fx.pts=doorScore(d);if(g.first==null)g.first=seat;if(g.rv!==2&&g.endBy<0&&P.doors.every(isDone)){g.endBy=seat;g.left=g.seats.length-1;}}return true;}
  case "end":{if(g.phase!=="place")return false;const n=g.seats.length;
   if(!g.market.length&&!cnt(g.deck)&&!cnt(g.disc)){g.over=true;g.fx={k:"over"};return true;}
   if(g.endBy>=0){if(!g.trig&&g.cur===g.endBy){g.trig=true;if(g.left<=0){g.over=true;g.fx={k:"over"};return true;}}else{g.left--;if(g.left<=0){g.over=true;g.fx={k:"over"};return true;}}}
-  g.cur=(g.cur+1)%n;if(g.cur===0){g.round++;if(g.round>30){g.over=true;g.fx={k:"over"};return true;}}g.phase="take";g.placed=0;g.mdisc=false;g.otook=false;g.fx={k:"turn"};return true;}}
+  g.cur=(g.cur+1)%n;if(g.cur===0){g.round++;if(g.round>roundsOf(g)){g.over=true;g.fx={k:"over"};return true;}}g.phase="take";g.placed=0;g.mdisc=false;g.otook=false;g.fx={k:"turn"};return true;}}
  return false;}
+/* версія 2: деталь потрібного стилю замінить уже покладену чужу */
+const canFix=(d,p)=>d.r===2&&d.L.some((id,k)=>id!=null&&ACC[k].includes(p.t)&&PT(id).s!==ORD[d.o].req[k]&&p.s===ORD[d.o].req[k]);
 /* підказки для підсвітки: "perfect" — тип і колір, "fit" — лише тип */
 function hintMarket(g,seat,pid){const P=g.pl[seat],p=PT(pid);let r="";
- for(const d of P.doors){if(!d){if(p.t==="base"){r=r||"fit";if(P.hand.some(o=>ORD[o].req[0]===p.s))return "perfect";}continue;}if(isDone(d))continue;const n=nextIdx(d);
+ for(const d of P.doors){if(!d){if(p.t==="base"){r=r||"fit";if(P.hand.some(o=>ORD[o].req[0]===p.s))return "perfect";}continue;}
+  if(canFix(d,p))return "perfect";if(isDone(d))continue;const n=nextIdx(d);
   for(let k=n;k<NL;k++)if(ACC[k].includes(p.t)){r=r||"fit";if(reqOf(d,k)===p.s)return "perfect";}}return r;}
-function hintStore(g,seat,pid){const T=targets(g,seat,pid).filter(t=>!t.rep);if(!T.length)return "";const P=g.pl[seat],p=PT(pid);
+function hintStore(g,seat,pid){if(g.pl[seat].doors.some(d=>d&&canFix(d,PT(pid))))return "perfect";const T=targets(g,seat,pid).filter(t=>!t.rep);if(!T.length)return "";const P=g.pl[seat],p=PT(pid);
  for(const t of T){const d=P.doors[t.slot];if(!d){if(P.hand.some(o=>ORD[o].req[0]===p.s))return "perfect";}else if(reqOf(d,t.layer)===p.s)return "perfect";}return "fit";}
 
 
@@ -601,10 +517,11 @@ function goalFm(gi){const G2=GOALS[gi];if(G2.sty)return GFM[0](G2.ic);return [nu
 const GVAL=[5,5,5,5,4,3,3,3,1,5,5],GEACH=[0,0,0,0,0,1,1,0,1,0,0];
 function goalCards(){if(!G||!G.goals)return "";return `<div class="gcards">${G.goals.map(gi=>{const G2=GOALS[gi],who=G.seats.map((s,i)=>goalPts(G,gi,i)?seatAva(s,i):"").join("");
  return `<div class="gcard" tabindex="0" onclick="goalsModal()" title="${G2.n}: ${G2.d}"><span class="gic">${ic(G2.ic)}</span><span class="gtx"><b>${G2.n}</b><span class="gfm">${goalFm(gi)}</span></span><span class="gv">+${GVAL[gi]}${GEACH[gi]?"<small>"+(gi===8?"кожна":"кожні")+"</small>":""}</span>${who?`<span class="gwho" title="Зараз отримали б">${who}</span>`:""}<span class="gtip">${G2.d}</span></div>`;}).join("")}</div>`;}
+/* переможці: найбільше ★; за рівності — у кого більше завершених дверей; якщо й тут порівну — перемога спільна */
+function winners(g){const r=g.pl.map((P,i)=>({i,s:score(g,i),d:finD(P).length})),mx=Math.max(...r.map(x=>x.s)),t=r.filter(x=>x.s===mx),md=Math.max(...t.map(x=>x.d));return t.filter(x=>x.d===md).map(x=>x.i);}
 function goalPts(g,gi,i){const G2=GOALS[gi],P=g.pl[i];if(G2.f)return G2.f(P,i,g);const vals=g.pl.map(G2.maj),mx=Math.max(...vals);return mx>0&&G2.maj(P)===mx?G2.v:0;}
 function ensemble(P){let e=0;for(const [a,b] of [[0,1],[1,2]]){const A=P.doors[a],B=P.doors[b];if(isDone(A)&&isDone(B)&&domS(A)===domS(B))e+=2;}return e;}
 function extras(g,i){const gl=(g.goals||[]).reduce((a,gi)=>a+goalPts(g,gi,i),0),en=ensemble(g.pl[i]);return {gl,en,tot:gl+en};}
-function goalsBar(){if(!G||!G.goals)return "";return `<div class="goalbar" onclick="goalsModal()" title="Спільні цілі партії">${G.goals.map(gi=>`<span class="gchip" title="${GOALS[gi].n}: ${GOALS[gi].d}">${ic(GOALS[gi].ic)}${GOALS[gi].n}</span>`).join("")}</div>`;}
 function goalsModal(){const rows=G.goals.map(gi=>`<div class="grow"><b>${ic(GOALS[gi].ic)} ${GOALS[gi].n}</b><small>${GOALS[gi].d}</small><div class="gnow">${G.seats.map((s,i)=>`<span>${seatAva(s,i)} ${goalPts(G,gi,i)?"+"+goalPts(G,gi,i):"0"}</span>`).join("")}</div></div>`).join("");
  modal(`<h2>Цілі партії</h2><p class="waitb" style="color:#6b5f50">Очки за цілі й ансамбль нараховуються в кінці гри. Нижче — скільки кожен отримав би зараз.</p>${rows}<div class="grow"><b>${ic("base")} Ансамбль дворика</b><small>+2 за кожну пару сусідніх завершених дверей з однаковим переважаючим стилем (місця 1–2 і 2–3).</small><div class="gnow">${G.seats.map((s,i)=>`<span>${seatAva(s,i)} ${ensemble(G.pl[i])?"+"+ensemble(G.pl[i]):"0"}</span>`).join("")}</div></div>`,[["Зрозуміло",null]]);}
 /* ================= БОТ ================= */
@@ -623,7 +540,27 @@ function botPlace(g,seat){const P=g.pl[seat];let best=null,bv=0;
   if(!d){const o=P.hand.find(o=>ORD[o].req[0]===p.s);v=o!=null?3:1.2;mv={a:"place",pid,slot:t.slot,o:o!=null?o:P.hand[0]};}
   else{const req=reqOf(d,t.layer);v=t.rep?((req&&PT(d.L[t.layer]).s!==req&&p.s===req)?2.5:-1):(req===p.s?3:1);mv={a:"place",pid,slot:t.slot,layer:t.layer};}
   if(v>bv){bv=v;best=mv;}}return best;}
-function botStep(g,seat){
+/* бот версії 2: оцінює набір за приростом до «потрібних місць»; точна деталь = 3, чужа = 1.5, зайва — мінус */
+function b2needs(P){const nd=[];let fr=0;P.doors.forEach(d=>{if(!d){fr++;return;}const n=isDone(d)?NL:nextIdx(d);
+  for(let k=0;k<n;k++)if(PT(d.L[k]).s!==reqOf(d,k))nd.push({t:TYPES[k],s:reqOf(d,k),f:.6,only:1});for(let k=n;k<NL;k++)nd.push({t:TYPES[k],s:reqOf(d,k),f:Math.pow(.85,k-n)});});
+ P.hand.slice(0,fr).forEach(o=>TYPES.forEach((t,k)=>nd.push({t,s:ORD[o].req[k],f:k?.45*Math.pow(.85,k):1})));if(fr&&!P.hand.length)nd.push({t:"base",s:null,f:.5});return nd;}
+function b2val(nd,ids){let v=0;const by={};ids.forEach(id=>{const p=PT(id);(by[p.t]=by[p.t]||[]).push(p.s);});
+ for(const t in by){const S=by[t],L=nd.filter(e=>e.t===t).sort((a,b)=>b.f-a.f),c=L.map(()=>0);L.forEach((e,i)=>{const j=S.indexOf(e.s);if(j>=0){c[i]=3*e.f;S.splice(j,1);}});L.forEach((e,i)=>{if(!c[i]&&!e.only&&S.length){c[i]=1.5*e.f;S.pop();}});v+=c.reduce((a,b)=>a+b,0)-S.length*.35;}return v;}
+function b2junk(nd,st){const b=b2val(nd,st);let j=null,jv=0;for(const id of st){const v=b2val(nd,st.filter(x=>x!==id))-b;if(v>jv){jv=v;j=id;}}return j;}
+function botStep2(g,seat){const P=g.pl[seat],nd=b2needs(P);
+ if(g.phase==="take"){
+  if(!g.otook&&P.hand.length<2&&g.om.length&&P.doors.some(d=>!d)){let best=g.om[0],bv=-9;for(const o of g.om){const r=ORD[o].req,v=r.filter((x,k)=>P.st.some(id=>PT(id).s===x&&PT(id).t===TYPES[k])).length-new Set(r).size*.1;if(v>bv){bv=v;best=o;}}return {a:"order",o:best};}
+  const b0=b2val(nd,P.st),fr=free(g,seat),seen=new Set();let best={a:"work"},bv=.9,bk=null,bn=1;
+  for(const pid of g.market)for(const mode of["s","t"]){const p=PT(pid),key=mode+(mode==="s"?p.s:p.t);if(seen.has(key))continue;seen.add(key);const ids=takeSet(g,pid,mode),v=b2val(nd,P.st.concat(ids))-b0;
+   if(v<.6&&ids.length>bn){bn=ids.length;bk={a:"mdisc",pid,mode};}if(ids.length<=fr&&v>bv){bv=v;best={a:"take",pid,mode};}}
+  if(bv<2.2&&!g.mdisc&&bk)return bk;if(best.a==="work"&&fr<3){const j=b2junk(nd,P.st);if(j!=null)return {a:"sdisc",pid:j};}return best;}
+ if(g.placed<MAXP){let best=null,bv=0;for(const pid of P.st)for(const t of targets(g,seat,pid)){const d=P.doors[t.slot],p=PT(pid);let v,mv;
+   if(!d){const o=P.hand.find(o=>ORD[o].req[0]===p.s);v=o!=null?2.9:1;mv={a:"place",pid,slot:t.slot,o:o!=null?o:P.hand[0]};}
+   else{const req=reqOf(d,t.layer);if(t.rep){if(PT(d.L[t.layer]).s===req||p.s!==req)continue;v=2.5;}else v=(p.s===req?3:1.2)+t.layer*.01;mv={a:"place",pid,slot:t.slot,layer:t.layer};}
+   if(v>bv){bv=v;best=mv;}}if(best)return best;}
+ if(P.st.length>=STMAX-1){const j=b2junk(nd,P.st);if(j!=null)return {a:"sdisc",pid:j};}
+ return {a:"end"};}
+function botStep(g,seat){if(g.rv===2)return botStep2(g,seat);
  if(g.phase==="take"){const o=botOrder(g,seat);if(o)return o;let m=botTake(g,seat);
   if(m.a==="work"&&!g.mdisc&&g.market.length){const P=g.pl[seat];let bk=null,bn=0;const seen=new Set();for(const pid of g.market)for(const mode of["s","t"]){const p=PT(pid),key=mode+(mode==="s"?p.s:p.t);if(seen.has(key))continue;seen.add(key);const ids=takeSet(g,pid,mode);if(ids.every(id=>useVal(g,P,id,P.st)<0.5)&&ids.length>bn){bn=ids.length;bk={a:"mdisc",pid,mode};}}if(bk)return bk;}
   if(m.a==="work"&&free(g,seat)<2){const P=g.pl[seat];const junk=P.st.find(id=>useVal(g,P,id,[])<0);if(junk!=null)return {a:"sdisc",pid:junk};}return m;}
@@ -632,39 +569,46 @@ function botStep(g,seat){
  return {a:"end"};}
 
 /* ================= СТАН / МЕРЕЖА ================= */
+let MTAB="shop",MTK="";/* на вузьких екранах: крамниця або двері */
 let G=null,VIEW=0,SELP=null,BOTT=null,MB=[],PICK=null;
 let NET={role:null,r:null,code:"",myPeer:null,peers:[],lobby:null,hostPeer:null,timer:null};
-let SETUP={seats:[{n:"Оксана",k:"local"},{n:"Бот Тарас",k:"bot"}]};
+let SETUP={rv:1,vopen:false,seats:[{n:"Оксана",k:"local"},{n:"Бот Тарас",k:"bot"}]};
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=s=>String(s||"").replace(/[\x00-\x1f\x7f]/g,"").trim().slice(0,16);
 function save(){if(NET.role==="guest")return;try{localStorage.setItem("brami3",JSON.stringify(G));}catch(e){}}
 function load(){try{const g=JSON.parse(localStorage.getItem("brami3"));return g&&g.v===2?g:null;}catch(e){return null;}}
 function toast(t,warn){if(warn)play("warn");const el=document.createElement("div");el.className="toast"+(warn?" warn":"");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),warn?3600:2200);}
-function floatAt(el,txt){if(!el)return;const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="float";f.textContent=txt;f.style.left=(r.left+r.width/2-20)+"px";f.style.top=(r.top+r.height/3)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1300);}
+function floatAt(el,txt){if(!el)return;let r=el.getBoundingClientRect();if(!r.width)r={left:innerWidth/2-10,width:20,top:innerHeight*.4,height:0};const f=document.createElement("div");f.className="float";f.textContent=txt;f.style.left=(r.left+r.width/2-20)+"px";f.style.top=(r.top+r.height/3)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1300);}
 const mySeat=()=>G?G.seats.findIndex(s=>s.k==="net"&&s.peer&&s.peer===NET.myPeer):-1;
 const mine=()=>NET.role==="guest"?G&&G.cur===mySeat():G&&G.seats[G.cur].k==="local";
 const canAct=()=>G&&!G.over&&mine();
-function pack(g){return Object.assign({},g,{deck:cnt(g.deck),disc:cnt(g.disc),od:cnt(g.od)});}
+/* гостям іде лише відбиток ключа місця: чужий ключ ніхто не бачить, свій кожен упізнає */
+function pidOf(t){t=String(t);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return "p"+(b>>>0).toString(36)+(a>>>0).toString(36);}
+const pubSeats=ss=>(ss||[]).map(s=>s.peer?{...s,peer:pidOf(s.peer)}:s);
+function pack(g){return Object.assign({},g,{seats:pubSeats(g.seats),deck:cnt(g.deck),disc:cnt(g.disc),od:cnt(g.od)});}
 function act(m){if(!canAct())return;if(m.a==="take"&&takeSet(G,m.pid,m.mode).length>free(G,G.cur)){warnFull(takeSet(G,m.pid,m.mode).length);return;}
  if(NET.role==="guest"){if(!netSend(m))toast("Немає зв’язку з господарем",1);return;}doMove(G.cur,m);}
-function warnFull(n){toast(`Не влізе: береш ${n}, а в лотку вільно ${free(G,G.cur)}. Скиньте зайве з лотка (−1★ за кожну) або оберіть інший набір чи підробіток.`,1);}
+const dCost=()=>score(G,G.cur)>0?"−1★":"безкоштовно";
+function warnFull(n){toast(`Не влізе: берете ${n}, а в лотку вільно ${free(G,G.cur)}. Скиньте зайве з лотка (${score(G,G.cur)>0?"−1★ за кожну":"зараз безкоштовно"}) або оберіть інший набір чи підробіток.`,1);}
 function doMove(seat,m){if(!apply(G,seat,m))return false;G.seq++;SELP=null;save();const fx=G.fx;if(fx&&fx.k==="turn")VIEW=G.cur;render();afterFx(fx);bcast();schedule();return true;}
 function afterFx(fx){scoreBumps();if(!fx)return;if(fx.k==="turn"&&TUT.step===3)TUT.step=4;
  if(fx.k==="take")play("take");if(fx.k==="work")play("star");if(fx.k==="mdisc"||fx.k==="sdisc")setTimeout(()=>play("bin"),350);
- if(fx.k==="place"){setTimeout(()=>play("place"),380);if(fx.done){const dd=G.pl[fx.seat].doors[fx.slot];setTimeout(()=>play(dd&&matches(dd)===NL?"perfect":"done"),650);}}
+ if(fx.k==="place"){setTimeout(()=>play("place"),380);if(fx.done){const dd=G.pl[fx.seat].doors[fx.slot];setTimeout(()=>play(dd&&matches(dd)===NL?"perfect":"done"),650);}else if(fx.up){const dd=G.pl[fx.seat].doors[fx.slot];setTimeout(()=>play(matches(dd)===NL?"perfect":"star"),650);}}
  if(fx.k==="turn")setTimeout(()=>play("turn"),250);if(fx.k==="over")setTimeout(()=>play("fanfare"),300);
  if(fx.k==="take"){const t=document.getElementById("tray");if(t){const [x,y]=center(t);setTimeout(()=>stars(x,y,18),450);}}
  if(fx.k==="work"){const [x,y]=center(document.getElementById("work"));stars(x,y,22);}
  if(fx.k==="mdisc"||fx.k==="sdisc"){const [x,y]=center(document.getElementById("bin"));setTimeout(()=>puff(x,y),450);}
- if(fx.k==="place"){const w=document.querySelector(`.wall[data-slot="${fx.slot}"]`);if(w){const [x,y]=center(w);setTimeout(()=>{puff(x,y+60);if(fx.done){const d=G.pl[fx.seat].doors[fx.slot];doorWow(fx.slot,d&&matches(d)===5);}},420);}}
+ if(fx.k==="place"){const w=document.querySelector(`.wall[data-slot="${fx.slot}"]`);if(w){const [x,y]=center(w);setTimeout(()=>{puff(x,y+60);if(fx.done){const d=G.pl[fx.seat].doors[fx.slot];doorWow(fx.slot,d&&matches(d)===NL);}else if(fx.up){const d=G.pl[fx.seat].doors[fx.slot];if(matches(d)===NL)doorWow(fx.slot,true);else stars(x,y,20);}},420);}}
  if(fx.k==="turn")setTimeout(turnBanner,250);
+ if(fx.k==="turn"&&G.rv===2&&G.round===ROUNDS2&&mine())setTimeout(()=>toast("Останнє коло: незавершені двері очок не дадуть"),1500);
  if(fx.k==="over")setTimeout(()=>fireworks(4),300);
  if(fx.rs)toast("Колода скінчилась — скинуті деталі перемішано назад");
  if(fx.k==="work")floatAt(document.getElementById("work"),"+1★");
  if(fx.k==="sdisc")floatAt(document.getElementById("bin"),fx.free?"безкоштовно":"−1★");if(fx.k==="odisc")play("take");
  if(fx.k==="place"){const w=document.querySelector(`.wall[data-slot="${fx.slot}"]`);if(w){w.classList.remove("thump");void w.offsetWidth;w.classList.add("thump");}
-  if(fx.done){floatAt(w,"+"+fx.pts+"★");const ctrl=G.seats[fx.seat].k==="local"||(NET.role==="guest"&&fx.seat===mySeat());if(ctrl)setTimeout(()=>postcard(fx.seat,fx.slot),550);else{const dd=G.pl[fx.seat].doors[fx.slot];toast(G.seats[fx.seat].n+" завершує двері: "+(dd&&dd.o>=0?VERD[matches(dd)][0]+" ":"")+"+"+fx.pts+"★");}}}
+  if(fx.done){floatAt(w,"+"+fx.pts+"★");const ctrl=G.seats[fx.seat].k==="local"||(NET.role==="guest"&&fx.seat===mySeat());if(ctrl)setTimeout(()=>postcard(fx.seat,fx.slot),550);else{const dd=G.pl[fx.seat].doors[fx.slot];toast(G.seats[fx.seat].n+" завершує двері: "+(dd&&dd.o>=0?VERD[matches(dd)][0]+" ":"")+"+"+fx.pts+"★");}}
+  else if(fx.up){floatAt(w,"+"+fx.up+"★");const dd=G.pl[fx.seat].doors[fx.slot],ctrl=G.seats[fx.seat].k==="local"||(NET.role==="guest"&&fx.seat===mySeat());if(!ctrl)toast(G.seats[fx.seat].n+" покращує двері: +"+fx.up+"★");else if(matches(dd)===NL)setTimeout(()=>postcard(fx.seat,fx.slot),900);}}
  if(fx.k==="turn"){const s=G.seats[G.cur];if(s.k==="local"&&G.seats.filter(x=>x.k==="local").length>1)passScreen();}
  if(fx.k==="over")setTimeout(finalScreen,600);}
 function schedule(){clearTimeout(BOTT);if(!G||G.over||NET.role==="guest")return;if(G.seats[G.cur].k!=="bot")return;
@@ -685,7 +629,7 @@ function reconnectLater(){if(NET.rt||!NET.role)return;const ms=Math.min(15000,10
  NET.rt=setTimeout(async()=>{NET.rt=null;if(!NET.role)return;try{await connect();hello();}catch(e){reconnectLater();}},ms);}
 function hello(){if(NET.role==="host")wsSend({t:"host",code:NET.code||null,tok:myTok()});else if(NET.role==="guest")wsSend({t:"join",code:NET.code,name:NET.name,tok:myTok()});}
 function wsSend(m){try{if(NET.ws&&NET.ws.readyState===1){NET.ws.send(JSON.stringify(m));return true;}}catch(e){}return false;}
-function bcast(){if(NET.role!=="host")return;if(!G)lsSet("brami-lobby",NET.lobby);wsSend({t:"state",data:G?{g:pack(G)}:{lobby:NET.lobby},full:G||null});}
+function bcast(){if(NET.role!=="host")return;if(!G){lsSet("brami-lobby",NET.lobby);lsSet("brami-rv",NET.rv||1);}wsSend({t:"state",data:G?{g:pack(G)}:{lobby:pubSeats(NET.lobby),rv:NET.rv||1},full:G||null,lob:NET.lobby,rv:NET.rv||1});}
 function netSend(m){return wsSend({t:"move",m});}
 function seatGuest(from,name){const seats=G?G.seats:NET.lobby;if(!seats)return;name=clean(name)||"Гість";
  if(!seats.some(s=>s.peer===from)){const live=new Set(NET.live||[]);let i=seats.findIndex(s=>s.k==="net"&&!s.peer);if(i<0)i=seats.findIndex(s=>s.k==="net"&&s.n===name&&!live.has(s.peer));if(i<0)i=seats.findIndex(s=>s.k==="net"&&!live.has(s.peer));
@@ -693,8 +637,9 @@ function seatGuest(from,name){const seats=G?G.seats:NET.lobby;if(!seats)return;n
  NET.live=[...new Set((NET.live||[]).concat(from))];}
 function onNet(d){
  if(NET.role==="host"){
+  if(d.t==="busy"){toast("Сервер зараз переповнений. Спробуйте за кілька хвилин.",1);if(NET.codeP){NET.codeP("");NET.codeP=null;}return;}
   if(d.t==="hosted"){NET.code=d.code;lsSet("brami-host",{code:d.code});try{location.hash="g-"+d.code;}catch(e){}
-   if(d.resume){if(!G&&d.full&&!d.full.over){G=d.full;VIEW=G.cur;}if(!G&&!NET.lobby&&d.lobby)NET.lobby=d.lobby;}
+   if(d.resume){if(!G&&d.full&&!d.full.over){G=d.full;VIEW=G.cur;}if(!G&&!NET.lobby&&d.lobby){NET.lobby=d.lobby;NET.rv=d.rv||1;}}
    if(NET.codeP){NET.codeP(d.code);NET.codeP=null;}if(G){render();schedule();}else if(NET.lobby)lobbyRender();bcast();return;}
   if(d.t==="hello"){seatGuest(d.from,d.name);if(G)render();else lobbyRender();bcast();return;}
   if(d.t==="left"){NET.live=(NET.live||[]).filter(x=>x!==d.from);if(!G)lobbyRender();return;}
@@ -702,62 +647,69 @@ function onNet(d){
    doMove(seat,{a:String(m.a),pid:+m.pid,mode:m.mode,slot:+m.slot,layer:m.layer==null?null:+m.layer,o:m.o==null?null:+m.o});}
   return;}
  if(NET.role==="guest"){
-  if(d.t==="joined"){NET.myPeer=d.id;lsSet("brami-guest",{code:NET.code,name:NET.name});try{location.hash="g-"+NET.code;}catch(e){}return;}
+  if(d.t==="joined"){NET.myPeer=pidOf(d.id);NET.known=true;NET.nfN=0;netBanner(null);lsSet("brami-guest",{code:NET.code,name:NET.name});try{location.hash="g-"+NET.code;}catch(e){}return;}
+  if(d.t==="nf"&&NET.known)return waitRoom();
   if(d.t==="nf"){toast("Кімнату "+NET.code.toUpperCase()+" не знайдено. Перевірте код і чи відкрита гра в господаря.",1);lsSet("brami-guest",null);leave();return;}
   if(d.t==="hostaway"){netBanner("Господар перепідключається… Гра продовжиться, щойно він повернеться.");return;}
   if(d.t==="hostback"){netBanner(null);return;}
   if(d.t==="hostgone"){netBanner(null);toast("Господар закрив кімнату",1);lsSet("brami-guest",null);return;}
   if(d.t==="full"){toast("У кімнаті немає вільних онлайн-місць",1);return;}
-  if(d.t==="state"&&d.data){if(d.data.g){const prev=G?G.seq:-1,wasOver=G&&G.over;G=d.data.g;if(wasOver&&!G.over){mclose(-1);toast("Нова партія з тими ж гравцями!");}if(G.seq!==prev){const fx=G.fx;if(fx&&fx.k==="turn")VIEW=G.cur;render();if(prev>=0)afterFx(fx);}}else if(d.data.lobby){NET.lobby=d.data.lobby;guestWait();}}}}
+  if(d.t==="state"&&d.data){if(d.data.g){const prev=G?G.seq:-1,wasOver=G&&G.over;G=d.data.g;if(wasOver&&!G.over){mclose(-1);toast("Нова партія з тими ж гравцями!");}if(G.seq!==prev){const fx=G.fx;if(fx&&fx.k==="turn")VIEW=G.cur;render();if(prev>=0)afterFx(fx);}}else if(d.data.lobby){NET.lobby=d.data.lobby;NET.rv=d.data.rv||1;guestWait();}}}}
+/* кімнату ще не відновлено (сервер щойно перезапустився): гість чекає на господаря, а не вилітає */
+function waitRoom(){NET.nfN=(NET.nfN||0)+1;if(NET.nfN>120){netBanner(null);toast("Господар так і не повернувся в кімнату",1);leave();return;}
+ netBanner("Сервер перезапустився — чекаємо, поки господар відновить кімнату…");clearTimeout(NET.nft);NET.nft=setTimeout(()=>{if(NET.role==="guest")hello();},2500);}
 async function hostRoom(){NET.role="host";NET.code=null;NET.leaving=false;const got=new Promise(r=>NET.codeP=r);
  try{await connect();}catch(e){NET.role=null;toast("Не вдалося з’єднатися із сервером гри. Якщо сервер щойно прокинувся — спробуйте ще раз за хвилину.",1);return false;}
- hello();const code=await Promise.race([got,new Promise(r=>setTimeout(()=>r(null),10000))]);if(!code){toast("Сервер не відповів",1);NET.role=null;return false;}
+ hello();const code=await Promise.race([got,new Promise(r=>setTimeout(()=>r(null),10000))]);if(!code){if(code===null)toast("Сервер не відповів",1);NET.role=null;return false;}
  clearInterval(NET.timer);NET.timer=setInterval(bcast,5000);return true;}
-async function resumeHost(code){NET.role="host";NET.code=code;NET.leaving=false;const loc=load();if(loc&&!loc.over)G=loc;if(!G)NET.lobby=lsGet("brami-lobby");
+async function resumeHost(code){NET.role="host";NET.code=code;NET.leaving=false;const loc=load();if(loc&&!loc.over)G=loc;if(!G){NET.lobby=lsGet("brami-lobby");NET.rv=lsGet("brami-rv")||1;}
  if(G){VIEW=G.cur;render();}else lobbyRender();try{await connect();hello();}catch(e){reconnectLater();}clearInterval(NET.timer);NET.timer=setInterval(bcast,5000);if(G)schedule();}
 async function joinRoom(code,name){code=String(code).toLowerCase().replace(/[^a-z0-9]/g,"");if(code.length<4)return toast("Введіть код кімнати",1);
- NET.role="guest";NET.code=code;NET.name=clean(name)||"Гість";NET.myPeer=myTok();NET.leaving=false;G=null;guestWait();
+ NET.role="guest";NET.code=code;NET.name=clean(name)||"Гість";NET.myPeer=pidOf(myTok());NET.leaving=false;const gg0=lsGet("brami-guest");NET.known=!!(gg0&&gg0.code===code);NET.nfN=0;G=null;guestWait();
  try{await connect();}catch(e){toast("Не вдалося з’єднатися із сервером гри. Якщо сервер щойно прокинувся — спробуйте ще раз за хвилину.",1);NET.role=null;lobbyRender();return;}
  hello();}
 
 /* ================= ВІДОБРАЖЕННЯ ================= */
-function cardHTML(pid,src,extra){const p=PT(pid);return `<div class="card tilt ${extra||""}" style="--c:${STY[p.s].c}" data-pid="${pid}" data-drag="${src}:${pid}" tabindex="0" title="${TN[p.t]} · ${STY[p.s].n}"><div class="top">${ic(p.s)}${STY[p.s].n}</div><div class="shine"></div>${partImg(p)}<div class="lab">${ic(p.t)}${TN[p.t]}</div></div>`;}
-function seatAva(s,i){if(ARTM.ui&&ARTM.ui.has("ava"))return `<span class="ava img" style="background:${SEATC[i]}"><img src="art/ui/${s.k==="bot"?"bot":"ava"+(i%4)}.webp" alt="" draggable="false"></span>`;return `<span class="ava" style="background:${SEATC[i]}">${s.k==="bot"?ic("bot"):s.k==="net"?ic("net"):ic("user")}</span>`;}
+function cardHTML(pid,src,extra){const p=PT(pid);return `<div class="card tilt ${extra||""}" style="--c:${STY[p.s].c}" data-pid="${pid}" data-drag="${src}:${pid}" tabindex="0" title="${TN[p.t]} · ${STY[p.s].n}"><div class="top">${ic(p.s)}${STY[p.s].n}</div><div class="shine"></div>${partImg(p)}<div class="lab">${ic(p.t)}<span class="ln">${TN[p.t]}</span><span class="ls">${SHN[TYPES.indexOf(p.t)]}</span></div></div>`;}
+function seatAva(s,i){return `<span class="ava img" style="background:${SEATC[i]}"><img src="art/ui/${s.k==="bot"?"bot":"ava"+(i%4)}.webp" alt="" draggable="false"></span>`;}
 function chipsOf(o){return `<div class="chips">${o.req.map(s=>`<i style="background:${STY[s].c}"></i>`).join("")}</div>`;}
-function ocardHTML(oid,src){const o=ORD[oid];return `<div class="ocard" ${src?`data-drag="${src}:${oid}" data-oid="${oid}"`:""} onclick="${src?"":`showOrder(${oid})`}" tabindex="0" title="${esc(o.city+" · "+o.name)}">${orderPic(oid)}${stysOf(o)}<div class="on">${esc(o.name)}${chipsOf(o)}</div></div>`;}
+function ocardHTML(oid,src){const o=ORD[oid];return `<div class="ocard" ${src?`data-drag="${src}:${oid}" data-oid="${oid}"`:""} onclick="${src?"":`showOrder(${oid})`}" tabindex="0" title="${esc(o.city+" · "+o.name)}">${orderPic(oid)}<div class="on">${stysOf(o)}${esc(o.name)}${chipsOf(o)}</div></div>`;}
 function stysOf(o){return `<div class="ostys">${SK.filter(k=>o.req.includes(k)).map(k=>`<span style="background:${STY[k].c}" title="${STY[k].n}">${ic(k)}</span>`).join("")}</div>`;}
 function stripHTML(d,slot,inModal){const nx=d?nextIdx(d):0;return `<div class="strip">`+LI.map(k=>{const id=d?d.L[k]:null,p=id!=null?PT(id):null,req=reqOf(d,k);
- const tIc=p?p.t:(k===2?(req?k3of(req):"glass"):TYPES[k]);const now=d&&!isDone(d)&&k===nx;const m=p&&req&&p.s===req;
+ const tIc=TYPES[k];const now=d&&!isDone(d)&&k===nx;const m=p&&req&&p.s===req;
  const st=p?(req?(m?'<span class="st y">✓</span>':`<span class="st n" title="Інший стиль: ${STY[p.s].n}">≈</span>`):'<span class="st y">✓</span>'):(now?'<span class="st" style="color:var(--brass)">◀</span>':'<span class="st" style="opacity:.4">·</span>');
  const need=req?`<span class="need" style="--c:${STY[req].c}">${ic(req)}${STY[req].n}</span>`:`<span class="need" style="--c:#7a7064">будь-який</span>`;
  return `<div class="lr ${now?"now":""} ${p?"done":""}" style="--rc:${req?STY[req].c:"#7a7064"};--fc:${p?STY[p.s].c:"transparent"}" ${inModal?"":`data-drop="pip:${slot}:${k}"`} title="${LN[k]}${req?" — потрібно: "+STY[req].n:""}${p?" · покладено: "+STY[p.s].n:""}${now?" · зараз потрібно це":""}">${ic(tIc)}<span class="nm">${LN[k]}</span><span class="sh">${SHN[k]}</span>${need}${st}</div>`;}).join("")+`</div>`;}
 const SHN=["Полот.","Фрам.","Портал","Філен.","Фурн.","Оздоб."];
 function doorHTML(P,i){const d=P.doors[i];
- if(!d)return `<div class="door"><div class="otitle">Вільне місце <small>Місце ${i+1}</small></div><div class="wall" data-drop="door:${i}" data-slot="${i}" onclick="clickDoor(${i})">${wallSVG("","rect",[null,null,null,null,null],true)}</div><div class="strip"><div class="emptyhint">${ic("base")} Покладіть сюди <b>Полотно</b> — і оберіть замовлення з руки</div></div></div>`;
- const o=d.o>=0?ORD[d.o]:null,L=d.L.map(id=>id!=null?PT(id):null);
- return `<div class="door"><div class="otitle">${o?esc(o.name):"Вільна реставрація"}<small>${isDone(d)?"готово":matches(d)+"/"+NL+" у стилі"}</small></div><div class="wall" data-drop="door:${i}" data-slot="${i}" onclick="clickDoor(${i})">${wallSVG(o?o.city:"",o?o.shape:"rect",L)}${isDone(d)?`<div class="badge">${ic("star")}${doorScore(d)}</div>`:""}</div>${stripHTML(d,i)}</div>`;}
+ if(!d)return `<div class="door"><div class="otitle">Вільне місце <small>Місце ${i+1}</small></div><div class="wall" data-drop="door:${i}" data-slot="${i}" onclick="clickDoor(${i})">${wallSVG("",EMPTYL())}</div><div class="strip"><div class="emptyhint">${ic("base")} Покладіть сюди <b>Полотно</b> — і оберіть замовлення з руки</div></div></div>`;
+ const o=ORD[d.o],L=d.L.map(id=>id!=null?PT(id):null);
+ return `<div class="door"><div class="otitle">${esc(o.name)}<small>${isDone(d)?"готово"+(d.r===2?" · "+matches(d)+"/"+NL:""):matches(d)+"/"+NL+" у стилі"}</small></div><div class="wall" data-drop="door:${i}" data-slot="${i}" onclick="clickDoor(${i})">${wallSVG(o.city,L)}${isDone(d)?`<div class="badge">${ic("star")}${doorScore(d)}</div>`:""}</div>${stripHTML(d,i)}</div>`;}
 function warnText(){if(!canAct()||VIEW!==G.cur)return "";const P=G.pl[G.cur],fr=free(G,G.cur);
- if(G.phase==="take"){const min=Math.min(...G.market.flatMap(id=>[takeSet(G,id,"s").length,takeSet(G,id,"t").length]));if(G.market.length&&min>fr)return `Лоток майже повний (вільно ${fr}) — жоден набір не влізе. Скиньте зайве в кошик (−1★) або візьміть підробіток.`;if(!G.market.length)return "Крамниця порожня — візьміть підробіток.";}
+ if(G.phase==="take"){const min=Math.min(...G.market.flatMap(id=>[takeSet(G,id,"s").length,takeSet(G,id,"t").length]));if(G.market.length&&min>fr)return `Лоток майже повний (вільно ${fr}) — жоден набір не влізе. Скиньте зайве в кошик (${dCost()}) або візьміть підробіток.`;if(!G.market.length)return "Крамниця порожня — візьміть підробіток.";}
  if(G.phase==="place"&&G.placed<MAXP&&!P.st.some(id=>targets(G,G.cur,id).length))return P.doors.some(d=>!d)&&!P.st.some(id=>PT(id).t==="base")?"Немає що ставити: для нових дверей потрібні Полотно й замовлення в руці. Завершуйте хід.":"Немає що ставити — завершуйте хід.";
- if(!P.hand.length&&P.doors.some(d=>!d)&&!G.otook)return "Візьміть замовлення з трьох відкритих — без нього двері будуть «вільною реставрацією».";return "";}
+ if(!P.hand.length&&P.doors.some(d=>!d)&&!G.otook)return "Візьміть замовлення з трьох відкритих — без нього нові двері не почати.";return "";}
+const rndTxt=()=>G.rv===2?`коло ${Math.min(G.round,ROUNDS2)}/${ROUNDS2}${G.round>=ROUNDS2?" · останнє":""}`:`коло ${G.round}${G.endBy>=0?" · фінальне":""}`;
 function hint(){const s=G.seats[G.cur];if(!canAct())return s.k==="bot"?esc(s.n)+" думає…":"Хід: "+esc(s.n);
  if(VIEW!==G.cur)return "Ви дивитеся чужий альбом";
  if(G.phase==="take")return "Крок 1: візьміть з крамниці увесь колір або весь тип, або підробіток. Нічого не підходить — скиньте в кошик увесь колір чи тип (або оновіть вітрину замовлень), крамниця поповниться, і можна брати. Скид — один за хід.";
- return G.placed<MAXP?"Перетягніть деталь з лотка на двері або на рядок шару, щоб замінити":"Можна завершувати хід";}
+ return G.placed<MAXP?"Перетягніть деталь з лотка на двері або на рядок шару, щоб замінити"+(G.rv===2?". Готові двері теж можна покращити":""):"Можна завершувати хід";}
+function setTab(t){MTAB=t;const g=document.querySelector(".game");if(g)g.dataset.tab=t;document.querySelectorAll(".mtabs button").forEach((b,i)=>b.classList.toggle("on",(i?"album":"shop")===t));scrollTo(0,0);}
 function render(){if(!G)return NET.role==="guest"?guestWait():lobbyRender();
- const before=snap();const n=G.seats.length;if(VIEW>=n)VIEW=G.cur;const P=G.pl[VIEW],my=canAct(),isCur=VIEW===G.cur;
- let h=`<div class="bar"><div class="logo">Брами та дворики</div><div class="seats">`+G.seats.map((s,i)=>`<div class="seat ${i===G.cur?"cur":""} ${i===VIEW?"view":""}" onclick="VIEW=${i};render()" title="${esc(s.n)}">${seatAva(s,i)}<span class="sn">${esc(s.n)}</span><span class="sc">${ic("star")}${score(G,i)}</span><span class="dd">${G.pl[i].doors.map(d=>`<i class="${isDone(d)?"on":""}"></i>`).join("")}</span></div>`).join("")+`</div>
- ${NET.role?`<span class="plq" title="Код кімнати">${esc(NET.code.toUpperCase())}</span>`:""}${G.over?`<button class="btn" onclick="finalScreen()">${ic("star")}Підсумки</button>`:""}${sndBtn()}<button class="ibtn" onclick="gallery()" title="Альбоми: усі завершені двері">${ic("scroll")}</button><button class="ibtn" onclick="rules()" title="Правила">${ic("book")}</button><button class="ibtn" onclick="menu()" title="Меню">${ic("menu")}</button></div><div class="wrap game">`;
+ const before=snap();const n=G.seats.length;if(VIEW>=n)VIEW=G.cur;
+ if(canAct()){const k=G.seq&&G.round+":"+G.cur+":"+G.phase;if(k!==MTK){MTK=k;MTAB=G.phase==="take"?"shop":"album";}}const P=G.pl[VIEW],my=canAct(),isCur=VIEW===G.cur;
+ let h=`<div class="bar"><div class="logo">Брами та дворики</div><div class="seats">`+G.seats.map((s,i)=>`<div class="seat ${i===G.cur?"cur":""} ${i===VIEW?"view":""}" onclick="VIEW=${i};MTAB='album';render()" title="${esc(s.n)}">${seatAva(s,i)}<span class="sn">${esc(s.n)}</span><span class="sc">${ic("star")}${score(G,i)}</span><span class="dd">${G.pl[i].doors.map(d=>`<i class="${isDone(d)?"on":""}"></i>`).join("")}</span></div>`).join("")+`</div>
+ ${G.rv===2?`<span class="rnd ${G.round>=ROUNDS2?"last":""}" title="${VNAME[2]}: рівно ${ROUNDS2} кіл">${rndTxt()}</span>`:""}${NET.role?`<span class="plq" title="Код кімнати">${esc(NET.code.toUpperCase())}</span>`:""}${G.over?`<button class="btn" onclick="finalScreen()">${ic("star")}Підсумки</button>`:""}${sndBtn()}<button class="ibtn" onclick="gallery()" title="Альбоми: усі завершені двері">${ic("scroll")}</button><button class="ibtn" onclick="rules()" title="Правила">${ic("book")}</button><button class="ibtn" onclick="menu()" title="Меню">${ic("menu")}</button></div><div class="mtabs"><button class="${MTAB==="shop"?"on":""}" onclick="setTab('shop')">${ic("palette")}Крамниця</button><button class="${MTAB==="album"?"on":""}" onclick="setTab('album')">${ic("base")}Двері<span>${ic("tray")}${P.st.length}/${STMAX}</span></button>${G.rv===2?`<b class="rnd ${G.round>=ROUNDS2?"last":""}">${Math.min(G.round,ROUNDS2)}/${ROUNDS2}</b>`:""}</div><div class="wrap game" data-tab="${MTAB}">`;
  const hm=id=>my&&G.phase==="take"?(hintMarket(G,G.cur,id)||"dim"):"";
- h+=`<section class="panel"><div class="ptitle">Крамниця<span class="meta"><span title="Деталей у колоді">${ic("deck")}колода ${cnt(G.deck)}</span><span title="Скинуті деталі повернуться в колоду, коли вона скінчиться">${ic("recycle")}скинуто ${cnt(G.disc)}</span></span></div>
+ h+=`<section class="panel pshop"><div class="ptitle">Крамниця<span class="meta"><span title="Деталей у колоді">${ic("deck")}колода ${cnt(G.deck)}</span><span title="Скинуті деталі повернуться в колоду, коли вона скінчиться">${ic("recycle")}скинуто ${cnt(G.disc)}</span></span></div>
  <div class="shop"><div><div class="shelf">${G.market.map(id=>cardHTML(id,"m",(my&&G.phase==="take"?"":"off ")+hm(id)+(SELP===id?" sel":""))).join("")}</div>
  <div class="legend"><span><i style="box-shadow:0 0 0 3px var(--ok)"></i>підходить за типом</span><span><i style="background:var(--brass)"></i>★ тип і колір як у замовленні</span><span><i class="dimkey"></i>зараз нікуди</span></div></div>
  <div class="side"><div><div class="ptitle" style="font-size:16px;margin-bottom:8px">${ic("scroll")} Замовлення<span class="meta">${G.otook?"вже взято цього ходу":"1 за хід, у руці до "+HMAX}</span>${canAct()&&!G.mdisc&&!G.otook&&G.om.length&&cnt(G.od)?`<button class="odisc" onclick="act({a:'odisc'})" title="Покласти 3 відкриті замовлення під низ колоди й викласти нові. Після цього можна взяти одне. Один скид за хід — або крамниця, або замовлення.">${ic("bin")} Оновити</button>`:""}</div><div class="omkt">${G.om.map(o=>ocardHTML(o,"o")).join("")||'<span class="waitb">Замовлення скінчились</span>'}</div></div>
- <div class="tools"><button class="tool" id="work" onclick="act({a:'work'})" ${my&&G.phase==="take"?"":"disabled"}><b>${ic("hammer")}+1${ic("star")}</b>Підробіток<small>допомогти в іншій реставрації замість деталей</small></button>
- <div class="tool" id="bin" data-drop="bin" onclick="binClick()"><b>${ic("bin")}</b>Кошик<small>з крамниці — колір чи тип, потім ще можна взяти · з лотка −1★ (при 0★ безкоштовно)</small></div></div>
+ <div class="tools"><button class="tool" id="work" onclick="act({a:'work'})" ${my&&G.phase==="take"?"":"disabled"}><b>${ic("hammer")}+1${ic("star")}</b>Підробіток<small>замість деталей</small></button>
+ <div class="tool" id="bin" data-drop="bin" onclick="binClick()"><b>${ic("bin")}</b>Кошик<small>з крамниці — без штрафу, раз за хід · з лотка ${my?dCost():"−1★"}</small></div></div>
  <div class="gwrap"><div class="ptitle" style="font-size:16px;margin-bottom:8px">${ic("star")} Цілі партії<span class="meta">для всіх · у кінці гри</span></div>${goalCards()}</div></div></div></section>`;
  const hs=id=>my&&isCur&&G.phase==="place"&&G.placed<MAXP?(hintStore(G,G.cur,id)||"dim"):"";
- h+=`<section class="panel"><div class="ptitle">${seatAva(G.seats[VIEW],VIEW)} Альбом: ${esc(G.seats[VIEW].n)}<span class="meta"><span>коло ${G.round}${G.endBy>=0?" · фінальне":""}</span><span title="Підробіток">${ic("hammer")}+${P.work}</span><span title="Брак">${ic("bin")}−${P.brak}</span></span></div>
+ h+=`<section class="panel palb"><div class="ptitle">${seatAva(G.seats[VIEW],VIEW)} Альбом: ${esc(G.seats[VIEW].n)}<span class="meta"><span>${rndTxt()}</span><span title="Підробіток">${ic("hammer")}+${P.work}</span><span title="Брак">${ic("bin")}−${P.brak}</span></span></div>
  <div class="walls">${[0,1,2].map(i=>doorHTML(P,i)).join("")}</div>
  <div class="lower"><div><div class="ptitle" style="font-size:16px;margin-bottom:8px">${ic("tray")} Лоток<span class="meta">${P.st.length}/${STMAX} · залишок у кінці гри −1★ за кожну</span></div><div class="tray" id="tray">${P.st.map(id=>cardHTML(id,"s",(my&&isCur?"":"off ")+hs(id)+(SELP===id?" sel":""))).join("")}${Array.from({length:Math.max(0,STMAX-P.st.length)},()=>'<div class="cell"></div>').join("")}</div></div>
  <div class="handw"><div class="ptitle" style="font-size:16px;margin-bottom:0">${ic("scroll")} Рука ${P.hand.length}/${HMAX}</div><div class="hand" data-drop="hand">${P.hand.map(o=>ocardHTML(o)).join("")||'<span class="waitb" style="padding:8px">порожньо</span>'}</div></div></div></section>`;
@@ -768,9 +720,9 @@ function render(){if(!G)return NET.role==="guest"?guestWait():lobbyRender();
 /* ---- FLIP ---- */
 function snap(){const m={};document.querySelectorAll("[data-pid]").forEach(e=>{m[e.dataset.pid]={r:e.getBoundingClientRect(),h:e.outerHTML};});return m;}
 function animate(before){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const now={},had=Object.keys(before).length>0;
- document.querySelectorAll("[data-pid]").forEach(e=>{const id=e.dataset.pid;now[id]=1;const b=before[id];if(b){const a=e.getBoundingClientRect(),dx=b.r.left-a.left,dy=b.r.top-a.top;if(Math.abs(dx)+Math.abs(dy)>2&&e.animate)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});}
+ document.querySelectorAll("[data-pid]").forEach(e=>{const id=e.dataset.pid;now[id]=1;const b=before[id];if(b){const a=e.getBoundingClientRect();if(!a.width||!b.r.width)return;const dx=b.r.left-a.left,dy=b.r.top-a.top;if(Math.abs(dx)+Math.abs(dy)>2&&e.animate)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});}
   else if(had&&e.animate)e.animate([{opacity:0,transform:"translateY(-20px) scale(.85)"},{opacity:1,transform:"none"}],{duration:420,delay:280,fill:"backwards",easing:"ease-out"});});
- const fx=G&&G.fx;for(const id in before){if(now[id])continue;const b=before[id];let tgt=null;
+ const fx=G&&G.fx;for(const id in before){if(now[id])continue;const b=before[id];if(!b.r.width)continue;let tgt=null;
   if(fx&&fx.k==="place"&&String(fx.pid)===id)tgt=document.querySelector(`.wall[data-slot="${fx.slot}"]`);else tgt=document.getElementById("bin");
   const g=document.createElement("div");g.innerHTML=b.h;const el=g.firstElementChild;el.classList.remove("sel","off","fit","perfect");Object.assign(el.style,{position:"fixed",left:b.r.left+"px",top:b.r.top+"px",width:b.r.width+"px",height:b.r.height+"px",zIndex:55,margin:0,pointerEvents:"none"});document.body.appendChild(el);
   if(tgt&&el.animate){const t=tgt.getBoundingClientRect(),dx=t.left+t.width/2-(b.r.left+b.r.width/2),dy=t.top+t.height/2-(b.r.top+b.r.height/2);
@@ -787,7 +739,7 @@ function whyNot(pid,key){if(G.phase==="take")return "Спочатку крок 1
  if(G.placed>=MAXP)return "Цього ходу вже поставлено 3 деталі. Завершуйте хід — решта почекає в лотку.";
  const slot=+key.split(":")[1],d=G.pl[G.cur].doors[slot],p=PT(pid);
  if(!d)return p.t!=="base"?"Нові двері починаються з Полотна.":!G.pl[G.cur].hand.length?"Спершу візьміть замовлення — без нього нові двері не почати.":"Немає вільного місця для нових дверей.";
- if(isDone(d))return "Ці двері вже завершено.";
+ if(isDone(d))return d.r===2?"Готові двері можна лише покращити: покладіть деталь потрібного стилю замість чужої.":"Ці двері вже завершено.";
  return `Зараз цим дверям потрібен шар «${LN[nextIdx(d)]}». ${TN[p.t]} кладеться пізніше — шари йдуть по черзі.`;}
 document.addEventListener("pointercancel",()=>{if(DR&&DR.on)endDrag(DR);DR=null;});
 function startDrag(){DR.on=true;document.querySelectorAll(".coach").forEach(e=>e.style.opacity=".25");play("pick");document.body.classList.add("dragging");const r=DR.el.getBoundingClientRect();DR.ox=DR.x-r.left;DR.oy=DR.y-r.top;const g=DR.el.cloneNode(true);g.classList.add("ghost");g.style.width=r.width+"px";g.style.height=r.height+"px";document.body.appendChild(g);DR.g=g;DR.el.classList.add("lift");
@@ -795,7 +747,7 @@ function startDrag(){DR.on=true;document.querySelectorAll(".coach").forEach(e=>e
  if(k==="m"){document.body.classList.add("dm");const p=PT(+v),fr=free(G,G.cur),ns=takeSet(G,+v,"s").length,nt=takeSet(G,+v,"t").length;
   dock(`<div class="zone ${ns>fr?"full":""}" data-drop="take:s"><b><span style="background:${STY[p.s].c};width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff">${ic(p.s)}</span>×${ns}</b><small>${ns>fr?"не влізе — у лотку вільно "+fr:"взяти увесь колір «"+STY[p.s].n+"»"}</small></div><div class="zone ${nt>fr?"full":""}" data-drop="take:t"><b>${ic(p.t)}×${nt}</b><small>${nt>fr?"не влізе — у лотку вільно "+fr:"взяти всі «"+TN[p.t]+"»"}</small></div><div class="zone" data-drop="bin:s"><b>${ic("bin")}${ic(p.s)}×${ns}</b><small>${G.mdisc?"вже скидали цього ходу":"скинути увесь колір — без штрафу, потім ще можна взяти"}</small></div><div class="zone" data-drop="bin:t"><b>${ic("bin")}${ic(p.t)}×${nt}</b><small>${G.mdisc?"вже скидали цього ходу":"скинути всі «"+TN[p.t]+"» — без штрафу, потім ще можна взяти"}</small></div>`);}
  else if(k==="o")dock(`<div class="zone" data-drop="hand"><b>${ic("scroll")}</b><small>${DR.valid.has("hand")?"взяти замовлення в руку":(G.otook?"замовлення вже взято цього ходу":"у руці вже "+HMAX)}</small></div>`);
- else dock(`<div class="zone" data-drop="bin" style="max-width:260px;justify-self:center"><b>${ic("bin")}</b><small>у кошик: −1★</small></div>`);
+ else dock(`<div class="zone" data-drop="bin" style="max-width:260px;justify-self:center"><b>${ic("bin")}</b><small>у кошик: ${dCost()}</small></div>`);
  document.querySelectorAll("#dock [data-drop]").forEach(z=>{if(!DR.valid.has(z.dataset.drop)&&!z.classList.contains("full"))z.style.opacity=".45";});}
 function dock(html){const d=document.getElementById("dock");d.innerHTML=html;d.classList.remove("hidden");}
 function endDrag(d){document.body.classList.remove("dragging");const k=document.getElementById("dock");k.classList.add("hidden");k.innerHTML="";if(d.g)d.g.remove();d.el.classList.remove("lift");if(d.hot)d.hot.classList.remove("hot");document.body.classList.remove("dm");document.querySelectorAll(".ok").forEach(z=>z.classList.remove("ok"));document.querySelectorAll(".will").forEach(z=>z.classList.remove("will"));}
@@ -804,13 +756,14 @@ function markWill(t){document.querySelectorAll(".will").forEach(z=>z.classList.r
 function validDrops(k,v){const s=new Set();if(!canAct())return s;
  if(k==="o"){if(!G.otook&&G.pl[G.cur].hand.length<HMAX)s.add("hand");return s;}
  if(k==="m"){if(G.phase==="take"){const fr=free(G,G.cur);if(takeSet(G,v,"s").length<=fr)s.add("take:s");if(takeSet(G,v,"t").length<=fr)s.add("take:t");if(!G.mdisc){s.add("bin:s");s.add("bin:t");}}return s;}
- s.add("bin");if(G.phase==="place"&&G.placed<MAXP&&VIEW===G.cur)targets(G,G.cur,v).forEach(t=>{if(!t.rep)s.add("door:"+t.slot);s.add("pip:"+t.slot+":"+t.layer);});return s;}
+ s.add("bin");if(G.phase==="place"&&G.placed<MAXP&&VIEW===G.cur)targets(G,G.cur,v).forEach(t=>{if(!t.rep||isDone(G.pl[G.cur].doors[t.slot]))s.add("door:"+t.slot);s.add("pip:"+t.slot+":"+t.layer);});return s;}
 function drop(src,key){const [k,ps]=src.split(":"),v=+ps;
  if(k==="o")return act({a:"order",o:v});
  if(key==="bin:s"||key==="bin:t")return act({a:"mdisc",pid:v,mode:key.slice(4)});if(key==="bin")return act({a:"sdisc",pid:v});
  if(key.startsWith("take:"))return act({a:"take",pid:v,mode:key.slice(5)});
  const parts=key.split(":"),slot=+parts[1],layer=parts[0]==="pip"?+parts[2]:null;placeTo(v,slot,layer);}
 function placeTo(pid,slot,layer){const P=G.pl[G.cur];if(!P.doors[slot]){if(P.hand.length>1)return chooseOrder(P,o=>act({a:"place",pid,slot,o}));return act({a:"place",pid,slot,o:P.hand[0]});}
+ if(layer==null&&isDone(P.doors[slot])){const f=targets(G,G.cur,pid).find(x=>x.slot===slot);if(f)layer=f.layer;}
  const t=targets(G,G.cur,pid).find(x=>x.slot===slot&&x.layer===layer);act({a:"place",pid,slot,layer:t&&!t.rep?null:layer});}
 /* ---- клік-альтернатива ---- */
 function clickSrc(src){const [k,ps]=src.split(":"),v=+ps;
@@ -819,7 +772,7 @@ function clickSrc(src){const [k,ps]=src.split(":"),v=+ps;
   const ch=(mode,n,inner,label)=>`<div class="choice ${n>fr?"dis":""}" onclick="${n>fr?`warnFull(${n})`:`mclose(-1);act({a:'take',pid:${v},mode:'${mode}'})`}">${inner}×${n}<small>${n>fr?"не влізе (вільно "+fr+")":label}</small></div>`;
   modal(`<h2>Що берете?</h2><div class="choices">${ch("s",ns,`<span style="color:${STY[p.s].c}">${ic(p.s)}</span>`,"увесь колір: "+STY[p.s].n)}${ch("t",nt,ic(p.t),"усі: "+TN[p.t])}${G.mdisc?"":`<div class="choice" onclick="mclose(-1);act({a:'mdisc',pid:${v},mode:'s'})">${ic("bin")}×${ns}<small>скинути колір: ${STY[p.s].n}</small></div><div class="choice" onclick="mclose(-1);act({a:'mdisc',pid:${v},mode:'t'})">${ic("bin")}×${nt}<small>скинути всі: ${TN[p.t]}</small></div>`}</div>`,[["Скасувати",null]]);return;}
  SELP=SELP===v?null:v;render();if(SELP!=null){const s=validDrops("s",v);document.querySelectorAll("[data-drop]").forEach(z=>{if(s.has(z.dataset.drop))z.classList.add("ok");});}}
-function clickDoor(i){if(SELP==null){const d=G.pl[VIEW].doors[i];if(d&&isDone(d))return postcard(VIEW,i,true);if(d&&d.o>=0)return showOrder(d.o);return;}const t=targets(G,G.cur,SELP).filter(x=>x.slot===i);if(!t.length||G.phase!=="place"||G.placed>=MAXP)return toast(whyNot(SELP,"door:"+i),1);const nr=t.find(x=>!x.rep);const pid=SELP;SELP=null;placeTo(pid,i,nr?nr.layer:t[0].layer);}
+function clickDoor(i){if(SELP==null){const d=G.pl[VIEW].doors[i];if(d&&isDone(d))return postcard(VIEW,i,true);if(d)return showOrder(d.o);return;}const t=targets(G,G.cur,SELP).filter(x=>x.slot===i);if(!t.length||G.phase!=="place"||G.placed>=MAXP)return toast(whyNot(SELP,"door:"+i),1);const nr=t.find(x=>!x.rep);const pid=SELP;SELP=null;placeTo(pid,i,nr?nr.layer:t[0].layer);}
 document.addEventListener("click",e=>{if(SELP==null)return;const r=e.target.closest("[data-drop^='pip:']");if(r){e.stopPropagation();const [,s,l]=r.dataset.drop.split(":");const pid=SELP;if(targets(G,G.cur,pid).some(t=>t.slot===+s&&t.layer===+l)){SELP=null;placeTo(pid,+s,+l);}else toast("Сюди ця деталь не підходить",1);}},true);
 function binClick(){if(SELP!=null){const pid=SELP;SELP=null;act({a:"sdisc",pid});}}
 
@@ -829,62 +782,67 @@ function mclose(i){const m=document.getElementById("modal");m.classList.add("hid
 function passScreen(){const s=G.seats[G.cur];modal(`<div style="text-align:center"><div style="display:flex;justify-content:center">${seatAva(s,G.cur)}</div><h2 style="margin-top:8px">Хід: ${esc(s.n)}</h2></div>`,[["Почати",null]]);}
 function chooseOrder(P,cb){PICK=cb;modal(`<h2>Яке замовлення починаєте?</h2><div class="choices">`+P.hand.map(o=>`<div class="choice" onclick="pickOrder(${o})">${orderPic(o)}<small><b>${esc(ORD[o].name)}</b></small>${chipsOf(ORD[o])}</div>`).join("")+`</div>`,[["Скасувати",null]]);}
 function pickOrder(o){const f=PICK;PICK=null;mclose(-1);if(f)f(o);}
+const rvNow=()=>G?G.rv||1:NET.role?NET.rv||1:SETUP.rv;
+const doorRule=()=>rvNow()===2?"За готові двері: 2★ за кожну деталь у потрібному стилі, за чужу — 0★. Ще +1★ за 4 точні, +3★ за 5, +6★ за всі шість — максимум 18★.":"За готові двері: 1★ за кожну деталь, +1★ за деталь у потрібному стилі, +3★ якщо всі шість — максимум 15★.";
 function showOrder(oid,fromMkt){const o=ORD[oid];const can=fromMkt&&canAct()&&!G.otook&&G.pl[G.cur].hand.length<HMAX&&G.om.includes(oid);
- modal(`<h2>${esc(o.name)}</h2>${pairHTML(orderPic(oid),"Що треба зібрати",protoPic(oid),"Листівка-прототип")}${stripHTML({o:oid,L:EMPTYL()},0,true)}<p>${esc(o.desc)}</p><p class="waitb" style="color:#6b5f50">За готові двері: 1★ за кожну деталь, +1★ за деталь у потрібному стилі, +3★ якщо всі шість — максимум 15★.</p>`,
+ modal(`<h2>${esc(o.name)}</h2><div class="big">${orderPic(oid)}</div>${stripHTML({o:oid,L:EMPTYL()},0,true)}<p>${esc(o.desc)}</p><p class="waitb" style="color:#6b5f50">${doorRule()}</p>`,
  can?[["Взяти замовлення",()=>act({a:"order",o:oid})],["Закрити",null]]:[["Закрити",null]]);
  if(fromMkt&&!can&&canAct())toast(G.otook?"Замовлення вже взято цього ходу":G.pl[G.cur].hand.length>=HMAX?"У руці вже "+HMAX+" замовлення":"",1);}
 const VERD=[["Еклектика — теж стиль!","Від прототипу лишилася хіба адреса, але двері стоять і радують двір."],["Еклектика — теж стиль!","Одна деталь упізнає оригінал, решта — свобода реставратора."],["Сміливе поєднання","Дві деталі впізнають оригінал, решта — ваша фантазія."],["Добра робота","Половину рис прототипу збережено."],["Добра робота","Більшість рис прототипу збережено."],["Майже влучили!","Лише одна деталь не з того стилю — ще трохи, і було б ідеально."],["Ідеально!","Автентична реставрація: усі шість шарів як у прототипі."]];
-function verdictHTML(d){if(d.o<0)return `<div class="verd"><b>Вільна фантазія</b><small>Без замовлення — двері зібрано на власний смак.</small></div>`;const m=matches(d),v=VERD[m];
+function verdictHTML(d){const m=matches(d),v=VERD[m];
  return `<div class="verd v${m}"><div class="vst">${LI.map(i=>`<span class="${i<m?"on":""}" style="animation-delay:${.35+i*.12}s">${ic("star")}</span>`).join("")}</div><b>${v[0]}</b><small>${v[1]}</small></div>`;}
-function postcard(seat,slot,browse){const d=G.pl[seat].doors[slot];if(!d)return;const o=d.o>=0?ORD[d.o]:null,L=d.L.map(id=>PT(id)),m=matches(d),pts=doorScore(d);
- modal(`<div class="pcin">${verdictHTML(d)}<h2>${o?esc(o.city+" · "+o.name):"Вільна реставрація"}</h2>${pairHTML(wallSVG(o?o.city:"",o?o.shape:"rect",L),"Ваша реставрація",o?orderPic(d.o):"","Зразок замовлення")}
- <div class="sline"><span>${ic("base")}деталі ${NL} × 1★</span><span style="color:#2f7d4f">${ic("palette")}у стилі ${m} × 1★</span>${m===NL?`<span style="color:#a87b22">${ic("star")}автентично +3★</span>`:""}<span>= ${pts}★</span></div>
- ${o?`<p class="fact">${esc(o.fact)}</p>`:""}</div>`,browse==="gal"?[["До альбому",gallery],["Закрити",null]]:[[browse?"Закрити":"До колекції",null]]);}
+function postcard(seat,slot,browse){const d=G.pl[seat].doors[slot];if(!d)return;const o=ORD[d.o],L=d.L.map(id=>PT(id)),m=matches(d),pts=doorScore(d);
+ modal(`<div class="pcin">${verdictHTML(d)}<h2>${esc(o.city+" · "+o.name)}</h2>${pairHTML(wallSVG(o.city,L),"Ваша реставрація",orderPic(d.o),"Зразок замовлення")}
+ <div class="sline">${d.r===2?`<span style="color:#2f7d4f">${ic("palette")}у стилі ${m} × 2★</span>${BON2[m]?`<span style="color:#a87b22">${ic("star")}за точність +${BON2[m]}★</span>`:""}`:`<span>${ic("base")}деталі ${NL} × 1★</span><span style="color:#2f7d4f">${ic("palette")}у стилі ${m} × 1★</span>${m===NL?`<span style="color:#a87b22">${ic("star")}автентично +3★</span>`:""}`}<span>= ${pts}★</span></div>${d.r===2&&m<NL&&!G.over?`<p class="waitb" style="color:#6b5f50">Ці двері можна покращити: перетягніть на них деталь потрібного стилю.</p>`:""}
+ <p class="fact">${esc(o.fact)}</p></div>`,browse==="gal"?[["До альбому",gallery],["Закрити",null]]:[[browse?"Закрити":"До колекції",null]]);}
 function gallery(){let any=false;const rows=G.seats.map((s,i)=>{const ds=G.pl[i].doors.map((d,k)=>[d,k]).filter(([d])=>isDone(d));if(ds.length)any=true;
- return `<div class="galrow"><div class="galname">${seatAva(s,i)} ${esc(s.n)} <span class="sc">${ic("star")}${score(G,i)}</span></div><div class="galdoors">${ds.length?ds.map(([d,k])=>{const o=d.o>=0?ORD[d.o]:null;return `<button class="galdoor" onclick="mclose(-1);postcard(${i},${k},'gal')" title="${o?esc(o.city+" · "+o.name):"Вільна реставрація"}">${wallSVG(o?o.city:"",o?o.shape:"rect",d.L.map(id=>PT(id)))}<span class="galst">${"★".repeat(matches(d))}${"☆".repeat(NL-matches(d))}</span></button>`;}).join(""):'<span class="waitb" style="color:#6b5f50">жодних завершених дверей</span>'}</div></div>`;}).join("");
+ return `<div class="galrow"><div class="galname">${seatAva(s,i)} ${esc(s.n)} <span class="sc">${ic("star")}${score(G,i)}</span></div><div class="galdoors">${ds.length?ds.map(([d,k])=>{const o=ORD[d.o];return `<button class="galdoor" onclick="mclose(-1);postcard(${i},${k},'gal')" title="${esc(o.city+" · "+o.name)}">${wallSVG(o.city,d.L.map(id=>PT(id)))}<span class="galst">${"★".repeat(matches(d))}${"☆".repeat(NL-matches(d))}</span></button>`;}).join(""):'<span class="waitb" style="color:#6b5f50">жодних завершених дверей</span>'}</div></div>`;}).join("");
  modal(`<h2>Альбоми реставраторів</h2>${rows}${any?`<p class="waitb" style="color:#6b5f50">Натисніть на двері, щоб відкрити листівку.</p>`:""}`,G.over?[["Підсумки",finalScreen],["Закрити",null]]:[["Закрити",null]]);}
-function finalScreen(){const rows=G.seats.map((s,i)=>{const P=G.pl[i];return {i,s,doors:P.doors.reduce((a,d)=>a+doorScore(d),0),work:P.work,brak:P.brak,left:P.st.length,tot:score(G,i)};}).sort((a,b)=>b.tot-a.tot);
- modal(`<h2>Реставрацію завершено!</h2><p style="font-size:18px">Перемагає <b>${esc(rows[0].s.n)}</b></p><div class="scroll"><table><tr><th></th><th class="n">Двері</th><th class="n">Цілі</th><th class="n">Ансамбль</th><th class="n">Підробіток</th><th class="n">Старт</th><th class="n">Кошик</th><th class="n">Лоток</th><th class="n">Разом</th></tr>
- ${rows.map(r=>{const x=extras(G,r.i);return `<tr><td>${seatAva(r.s,r.i)} ${esc(r.s.n)}</td><td class="n">${r.doors}</td><td class="n">+${x.gl}</td><td class="n">+${x.en}</td><td class="n">+${r.work}</td><td class="n">+${G.pl[r.i].hc||0}</td><td class="n">−${r.brak}</td><td class="n">−${r.left}</td><th class="n">${r.tot}★</th></tr>`;}).join("")}</table></div>${G.series?`<p class="waitb" style="color:#6b5f50">Серія (до цієї партії, ${G.games-1} зіграно): ${G.seats.map((s,i)=>esc(s.n)+" "+G.series[i]).join(" · ")}</p>`:""}<p class="waitb" style="color:#6b5f50">Цілі: ${G.goals.map(gi=>GOALS[gi].n).join(" · ")}</p>`,NET.role==="guest"?[["Альбоми",gallery],["Вийти",()=>{leave();}],["Закрити",null]]:[["Ще партію з ними ж",rematch],["Альбоми",gallery],["Нова гра",()=>{leave();}],["Закрити",null]]);}
-function rematch(){const old=G,sc=old.seats.map((_,i)=>score(old,i)),mx=Math.max(...sc),ser=(old.series||old.seats.map(()=>0)).slice();sc.forEach((x,i)=>{if(x===mx)ser[i]++;});
+function finalScreen(){const rows=G.seats.map((s,i)=>{const P=G.pl[i];return {i,s,doors:P.doors.reduce((a,d)=>a+doorScore(d),0),work:P.work,brak:P.brak,left:P.st.length,tot:score(G,i),fin:finD(P).length};}).sort((a,b)=>b.tot-a.tot||b.fin-a.fin);const win=winners(G),tie=rows.length>1&&rows[0].tot===rows[1].tot,v1=G.rv!==2;
+ modal(`<h2>Реставрацію завершено!</h2><p style="font-size:18px">${win.length>1?"Спільна перемога: ":"Перемагає "}<b>${win.map(i=>esc(G.seats[i].n)).join(" і ")}</b></p>${tie?`<p class="waitb" style="color:#6b5f50">${win.length>1?"Порівну і зірок, і завершених дверей.":"Зірок порівну, але завершених дверей більше."}</p>`:""}<div class="scroll"><table><tr><th></th><th class="n">Двері</th><th class="n">Цілі</th><th class="n">Ансамбль</th><th class="n">Підробіток</th>${v1?`<th class="n">Старт</th>`:""}<th class="n">Кошик</th><th class="n">Лоток</th><th class="n">Разом</th></tr>
+ ${rows.map(r=>{const x=extras(G,r.i);return `<tr><td>${seatAva(r.s,r.i)} ${esc(r.s.n)}</td><td class="n">${r.doors}</td><td class="n">+${x.gl}</td><td class="n">+${x.en}</td><td class="n">+${r.work}</td>${v1?`<td class="n">+${G.pl[r.i].hc||0}</td>`:""}<td class="n">−${r.brak}</td><td class="n">−${r.left}</td><th class="n">${r.tot}★</th></tr>`;}).join("")}</table></div>${G.series?`<p class="waitb" style="color:#6b5f50">Серія (до цієї партії, ${G.games-1} зіграно): ${G.seats.map((s,i)=>esc(s.n)+" "+G.series[i]).join(" · ")}</p>`:""}<p class="waitb" style="color:#6b5f50">Цілі: ${G.goals.map(gi=>GOALS[gi].n).join(" · ")} · Правила: ${VNAME[G.rv||1]}</p>`,NET.role==="guest"?[["Альбоми",gallery],["Вийти",()=>{leave();}],["Закрити",null]]:[["Ще партію з ними ж",rematch],["Альбоми",gallery],["Нова гра",()=>{leave();}],["Закрити",null]]);}
+function rematch(){const old=G,win=winners(old),ser=(old.series||old.seats.map(()=>0)).slice();win.forEach(i=>ser[i]++);
  /* у новій партії першим ходить наступний за попереднім першим — черга обертається */
  const n=old.seats.length,sh=((old.shift||0)+1)%n,seats=old.seats.map((_,k)=>old.seats[(k+1)%n]),ser2=ser.map((_,k)=>ser[(k+1)%n]);
- clearTimeout(BOTT);mclose(-1);beginGame(seats.map(s=>({n:s.n,k:s.k,peer:s.peer||null})));G.series=ser2;G.games=(old.games||1)+1;G.shift=sh;const me=G.seats.findIndex(s=>s.k==="local");if(me>=0)VIEW=me;save();render();bcast();toast(`Партія ${G.games}. Першим ходить ${G.seats[0].n}`);}
-function rules(){modal(`<h2>Як грати</h2>
+ clearTimeout(BOTT);mclose(-1);beginGame(seats.map(s=>({n:s.n,k:s.k,peer:s.peer||null})),old.rv);G.series=ser2;G.games=(old.games||1)+1;G.shift=sh;const me=G.seats.findIndex(s=>s.k==="local");if(me>=0)VIEW=me;save();render();bcast();toast(`Партія ${G.games}. Першим ходить ${G.seats[0].n}`);}
+function rules(){const v2=rvNow()===2;modal(`<h2>Як грати</h2><p class="waitb" style="color:#6b5f50">${VNAME[v2?2:1]}</p>
 <p>${ic("scroll")} <b>Замовлення.</b> На старті у вас одне. Відкриті три — беріть одне за хід у будь-який момент (у руці до ${HMAX}).</p>
 <p>${ic("palette")} <b>1 · Взяти.</b> Перетягніть картку з крамниці в лоток: ліва половина — <b>усі деталі цього кольору</b>, права — <b>усі деталі цього типу</b>. Якщо не влізе в лоток — гра попередить. Або ${ic("hammer")} <b>підробіток</b>: +1★.</p>
-<p>${ic("base")} <b>2 · Поставити до 3 деталей</b> з лотка на двері. Шари по черзі: Полотно → Фрамуга → Портал → Філенки → Фурнітура → Оздоблення. Рядок, що підсвічений ◀, — те, що потрібно зараз. Перетягніть деталь на вже заповнений рядок, щоб <b>замінити</b> її (стара йде у скид).</p>
+<p>${ic("base")} <b>2 · Поставити до 3 деталей</b> з лотка на двері. Шари по черзі: Полотно → Фрамуга → Портал → Філенки → Фурнітура → Оздоблення. Рядок, що підсвічений ◀, — те, що потрібно зараз. Перетягніть деталь на вже заповнений рядок, щоб <b>замінити</b> її (стара йде у скид).${v2?" <b>Готові двері теж можна покращити:</b> замінити деталь чужого стилю на потрібну.":""}</p>
 <p><b>Підсвітка:</b> зелена рамка — деталь підходить за типом; золота з ★ — і за типом, і за кольором замовлення.</p>
 <p>${ic("bin")} <b>Кошик.</b> Можна безкоштовно скинути з крамниці увесь колір або весь тип — крамниця поповниться, і після цього ще можна взяти деталі або піти на підробіток. Або натомість оновити вітрину замовлень: 3 відкриті йдуть під низ колоди, викладаються нові, і одне можна взяти. Скид — лише один за хід. Скинуте з лотка — −1★; очки не бувають нижче нуля, тож при 0★ скид з лотка безкоштовний. Коли колода скінчиться, скинуте перемішується назад.</p>
-<p>${ic("star")} <b>Очки за готові двері:</b> 1★ за кожну деталь, +1★ за деталь потрібного кольору на своєму місці, +3★ якщо всі шість правильні.</p>
-<p>${ic("palette")} <b>Цілі партії.</b> Щогри відкриваються 4 спільні цілі (зверху екрана) — бонуси в кінці. <b>Ансамбль дворика:</b> +2 за кожну пару сусідніх завершених дверей з однаковим переважаючим стилем.</p>
-<p><b>Кінець:</b> коли хтось завершує треті двері, інші ходять ще по разу. Кожна деталь у лотку — −1★.</p>`,[["Зрозуміло",null]]);}
-function menu(){modal(`<h2>Меню</h2>${NET.role==="host"?`<p>Код кімнати: <b class="code" style="color:#a87b22">${esc(NET.code.toUpperCase())}</b></p>`:""}`,[["Продовжити",null],["Показати навчання",tutRestart],["Звірка листівок",()=>window.open(location.pathname+"#compare","_blank")],["Вийти в лобі",leave]]);}
-function leave(){clearTimeout(BOTT);clearInterval(NET.timer);clearTimeout(NET.rt);if(NET.role==="host")wsSend({t:"close"});const w=NET.ws;NET.leaving=true;try{if(w)w.close();}catch(e){}netBanner(null);lsSet("brami-host",null);lsSet("brami-guest",null);lsSet("brami-lobby",null);NET={role:null,code:"",myPeer:null,lobby:null,timer:null,ws:null,live:[]};G=null;try{localStorage.removeItem("brami3");history.replaceState(null,"",location.pathname);}catch(e){}lobbyRender();}
+<p>${ic("star")} <b>Очки.</b> ${doorRule()} Незавершені двері очок не дають.</p>
+<p>${ic("palette")} <b>Цілі партії.</b> Щогри відкриваються 4 спільні цілі (під замовленнями) — бонуси в кінці. <b>Ансамбль дворика:</b> +2 за кожну пару сусідніх завершених дверей з однаковим переважаючим стилем.</p>
+<p><b>Кінець:</b> ${v2?`рівно ${ROUNDS2} кіл, ходів у всіх порівну.`:"коли хтось завершує треті двері, інші ходять ще по разу. Якщо цього не сталося, гра закінчується після 30 кіл."} Також гра закінчується, якщо скінчилися всі деталі. Кожна деталь у лотку — −1★.</p><p><b>Перемога:</b> у кого більше ★. За рівності — у кого більше завершених дверей; якщо й тут порівну, перемога спільна.</p>`,[["Зрозуміло",null]]);}
+function menu(){modal(`<h2>Меню</h2><p class="waitb" style="color:#6b5f50">Правила: ${VNAME[rvNow()]}</p>${NET.role==="host"?`<p>Код кімнати: <b class="code" style="color:#a87b22">${esc(NET.code.toUpperCase())}</b></p>`:""}`,[["Продовжити",null],["Показати навчання",tutRestart],["Вийти в лобі",leave]]);}
+function leave(){clearTimeout(BOTT);clearInterval(NET.timer);clearTimeout(NET.rt);clearTimeout(NET.nft);if(NET.role==="host")wsSend({t:"close"});const w=NET.ws;NET.leaving=true;try{if(w)w.close();}catch(e){}netBanner(null);lsSet("brami-host",null);lsSet("brami-guest",null);lsSet("brami-lobby",null);NET={role:null,code:"",myPeer:null,lobby:null,timer:null,ws:null,live:[]};G=null;try{localStorage.removeItem("brami3");history.replaceState(null,"",location.pathname);}catch(e){}lobbyRender();}
 
 /* ================= ЛОБІ ================= */
-function heroHTML(){if(ARTM.ui&&ARTM.ui.has("cover"))return `<div class="coverhero"><img src="art/ui/cover.webp" alt="Старий дворик із трьома відреставрованими дверима"><h1>Брами та дворики</h1><p>Реставруйте двері українських міст</p></div>`;return `<div class="hero">${[0,3,9].map(i=>`<div class="wall">${orderPic(i)}</div>`).join("")}</div>`;}
+function heroHTML(){return `<div class="coverhero"><img src="art/ui/cover.webp" alt="Старий дворик із трьома відреставрованими дверима"><h1>Брами та дворики</h1><p>Реставруйте двері українських міст</p></div>`;}
 function lobbyRender(){document.body.classList.remove('ingame');if(NET.role==="guest")return guestWait();const sv=load(),hosting=NET.role==="host",seats=hosting?NET.lobby:SETUP.seats;const hash=(location.hash||"").match(/^#g-([a-z0-9]{4,6})$/);
- let h=`<div class="bar"><div class="logo">Брами та дворики</div><div class="seats"></div>${sndBtn()}<button class="ibtn" onclick="rules()" title="Правила">${ic("book")}</button></div><div class="lobby">${heroHTML()}<div class="lgrid">`;
+ let h=`<div class="bar lobbybar"><div class="logo">Брами та дворики</div>${sndBtn()}<button class="ibtn" onclick="rules()" title="Правила">${ic("book")}</button></div><div class="lobby">${heroHTML()}<div class="lgrid">`;
  h+=`<section class="panel"><div class="ptitle">${hosting?"Кімната відкрита":"Нова гра"}</div>`;
  if(hosting)h+=`<div class="lrow"><span class="code">${esc(NET.code.toUpperCase())}</span><button class="ibtn" onclick="copyCode()" title="Скопіювати код">${ic("copy")}</button></div><p class="waitb">Надішліть код друзям: вони відкривають цю ж сторінку гри й вводять його в «Приєднатися». Не закривайте цю вкладку до кінця гри.</p>`;
  seats.forEach((s,i)=>{h+=`<div class="lrow">${seatAva(s,i)}`+(hosting?`<span class="sn" style="flex:1">${esc(s.n)}${s.k==="net"?(s.peer?" ✓":" · чекаємо…"):""}</span>`:`<input class="inp" id="nm${i}" maxlength="16" value="${esc(s.n)}" oninput="SETUP.seats[${i}].n=this.value"><div class="kind">${["local","bot","net"].map(k=>`<button class="${s.k===k?"on":""}" onclick="SETUP.seats[${i}].k='${k}';lobbyRender()" title="${{local:"Гравець за цим екраном",bot:"Бот",net:"Онлайн-гравець"}[k]}">${ic({local:"user",bot:"bot",net:"net"}[k])}</button>`).join("")}</div>`)+(hosting&&s.k==="local"?`<span class="waitb">ви</span>`:"")+`</div>`;});
  if(!hosting)h+=`<div class="lrow"><button class="ibtn" onclick="if(SETUP.seats.length<4){SETUP.seats.push({n:'Бот '+(SETUP.seats.length+1),k:'bot'});lobbyRender()}" title="Додати гравця">${ic("plus")}</button><button class="ibtn" onclick="if(SETUP.seats.length>1){SETUP.seats.pop();lobbyRender()}" title="Прибрати гравця">${ic("minus")}</button><span class="waitb">${ic("user")} за цим екраном · ${ic("bot")} бот · ${ic("net")} онлайн</span></div>`;
+ h+=hosting?`<p class="waitb">Правила: <b>${VNAME[NET.rv||1]}</b></p>`:`<details class="verbox" ${SETUP.vopen?"open":""} ontoggle="SETUP.vopen=this.open"><summary>Правила: <b>${VNAME[SETUP.rv]}</b><span>змінити</span></summary>
+  ${[[1,"Нинішні правила. Гра закінчується, коли хтось завершить треті двері."],[2,"Проба нових правил. Рівно 10 кіл, точна деталь важить значно більше, готові двері можна покращувати."]].map(([v,t])=>`<button class="ver ${SETUP.rv===v?"on":""}" onclick="SETUP.rv=${v};lobbyRender()"><b>${VNAME[v]}</b><small>${t}</small></button>`).join("")}</details>`;
  h+=`<div class="sline"><button class="btn" onclick="startGame()">${ic("end")}${hosting?"Почати гру":"Почати"}</button>${sv&&!sv.over&&!hosting&&!lsGet("brami-host")?`<button class="btn alt" onclick="resume()">Продовжити збережену</button>`:""}${!hosting&&lsGet("brami-host")?`<button class="btn alt" onclick="resumeHost(lsGet('brami-host').code)">${ic("net")}Повернутися в кімнату ${esc(lsGet("brami-host").code.toUpperCase())}</button>`:""}${!hosting&&lsGet("brami-guest")?`<button class="btn alt" onclick="joinRoom(lsGet('brami-guest').code,lsGet('brami-guest').name)">${ic("net")}Повернутися до гри ${esc(lsGet("brami-guest").code.toUpperCase())}</button>`:""}</div>`;
  
  h+=`</section><section class="panel"><div class="ptitle">${ic("net")} Приєднатися</div><div class="lrow"><input class="inp" id="jc" placeholder="Код" maxlength="6" value="${hash?esc(hash[1].toUpperCase()):""}" style="text-transform:uppercase;letter-spacing:3px"></div><div class="lrow"><input class="inp" id="jn" placeholder="Ваше ім’я" maxlength="16"></div><button class="btn" onclick="joinRoom(document.getElementById('jc').value,document.getElementById('jn').value)">Увійти</button><p class="waitb">Попросіть господаря створити кімнату й надіслати вам код. Господар має тримати гру відкритою до кінця партії.</p></section></div></div>`;
  app.innerHTML=h;}
 function copyCode(){try{navigator.clipboard.writeText(NET.code.toUpperCase()).then(()=>toast("Код скопійовано"),()=>toast(NET.code.toUpperCase()));}catch(e){toast(NET.code.toUpperCase());}}
-async function startGame(){if(NET.role==="host"){beginGame(NET.lobby.map(s=>s.k==="net"&&!s.peer?{n:"Бот "+s.n,k:"bot"}:s));return;}
+async function startGame(){if(NET.role==="host"){beginGame(NET.lobby.map(s=>s.k==="net"&&!s.peer?{n:"Бот "+s.n,k:"bot"}:s),NET.rv);return;}
  const seats=SETUP.seats.map((s,i)=>({n:clean(s.n)||"Гравець "+(i+1),k:s.k}));
  if(seats.some(s=>s.k==="net")&&!seats.some(s=>s.k==="local")){modal(`<h2>Де ваше місце?</h2><p>Усі живі гравці позначені як ${ic("net")} онлайн. Тоді друзі займуть ці місця, а вам за цим екраном не лишиться жодного.</p><p>Позначте <b>своє</b> місце як ${ic("user")} «за цим екраном», а місця друзів — ${ic("net")}.</p>`,[["Зрозуміло",null]]);return;}
- if(seats.some(s=>s.k==="net")){if(await hostRoom()){NET.lobby=seats.map(s=>({...s,peer:null}));lobbyRender();bcast();return;}seats.forEach(s=>{if(s.k==="net")s.k="bot";});}
- beginGame(seats);}
-function beginGame(seats){G=mkGame(seats.map(s=>({n:s.n,k:s.k,peer:s.peer||null})));VIEW=0;save();render();bcast();if(G.seats.length>1)compModal(()=>{if(G.seats[0].k==="local"&&G.seats.filter(s=>s.k==="local").length>1)passScreen();});else if(G.seats[0].k==="local"&&G.seats.filter(s=>s.k==="local").length>1)passScreen();schedule();}
-function compModal(cb){const rows=G.seats.map((s,i)=>{const P=G.pl[i];const b=P.hcBase!=null?PT(P.hcBase):null;return `<tr><td><span style="display:flex;align-items:center;gap:8px;white-space:nowrap">${seatAva(s,i)} ${esc(s.n)}</span></td><td>${i===0?"ходить першим":(b?`${ic("base")} Полотно · ${STY[b.s].n}`:"")}</td><td class="n">${P.hc?"+"+P.hc+"★":""}</td></tr>`;}).join("");
+ if(seats.some(s=>s.k==="net")){if(await hostRoom()){NET.rv=SETUP.rv;NET.lobby=seats.map(s=>({...s,peer:null}));lobbyRender();bcast();return;}seats.forEach(s=>{if(s.k==="net")s.k="bot";});}
+ beginGame(seats,SETUP.rv);}
+function beginGame(seats,rv){G=mkGame(seats.map(s=>({n:s.n,k:s.k,peer:s.peer||null})),rv);VIEW=0;save();render();bcast();if(G.seats.length>1)compModal(()=>{if(G.seats[0].k==="local"&&G.seats.filter(s=>s.k==="local").length>1)passScreen();});else if(G.seats[0].k==="local"&&G.seats.filter(s=>s.k==="local").length>1)passScreen();schedule();}
+function compModal(cb){if(G.rv===2)return modal(`<h2>${VNAME[2]}</h2><ul class="vlist"><li><b>Точність.</b> Деталь потрібного стилю — 2★, чужого — 0★. За 4, 5 або 6 точних ще +1, +3 або +6★.</li><li><b>Рівно ${ROUNDS2} кіл.</b> Треті двері гру не закінчують. Незавершені двері очок не дають.</li><li><b>Покращення.</b> У готових дверях можна замінити деталь чужого стилю на потрібну — це одна з 3 деталей за хід.</li></ul><p class="waitb" style="color:#6b5f50">Першим ходить <b>${esc(G.seats[0].n)}</b>. Ходів у всіх порівну, тому стартових бонусів немає.</p>`,[["Почати",cb]]);
+ const rows=G.seats.map((s,i)=>{const P=G.pl[i];const b=P.hcBase!=null?PT(P.hcBase):null;return `<tr><td><span style="display:flex;align-items:center;gap:8px;white-space:nowrap">${seatAva(s,i)} ${esc(s.n)}</span></td><td>${i===0?"ходить першим":(b?`${ic("base")} Полотно · ${STY[b.s].n}`:"")}</td><td class="n">${P.hc?"+"+P.hc+"★":""}</td></tr>`;}).join("");
  modal(`<h2>Черга ходу</h2><p class="waitb" style="color:#6b5f50">Хто ходить пізніше, отримує на старті Полотно під своє замовлення (вже в лотку) і, за потреби, зірки — так шанси перемогти вирівнюються.</p><div class="scroll"><table>${rows}</table></div>`,[["Почати",cb]]);}
 function resume(){G=load();if(!G)return;G.seats.forEach(s=>{if(s.k==="net")s.k="bot";});VIEW=G.cur;render();schedule();}
-function guestWait(){if(G)return render();document.body.classList.remove('ingame');const ls=NET.lobby||[];app.innerHTML=`<div class="bar"><div class="logo">Брами та дворики</div></div><div class="lobby">${heroHTML()}<section class="panel"><div class="ptitle">${ic("net")} Кімната ${esc(NET.code.toUpperCase())}</div>${ls.length?ls.map((s,i)=>`<div class="lrow">${seatAva(s,i)}<span class="sn">${esc(s.n)}${s.peer&&s.peer===NET.myPeer?" — ви":""}</span></div>`).join(""):`<p class="waitb">Під’єднуємося до господаря кімнати…</p>`}<p class="waitb">Гра почнеться, коли господар натисне «Почати гру».</p><button class="btn alt" onclick="leave()">Вийти</button></section></div>`;}
+function guestWait(){if(G)return render();document.body.classList.remove('ingame');const ls=NET.lobby||[];app.innerHTML=`<div class="bar"><div class="logo">Брами та дворики</div></div><div class="lobby">${heroHTML()}<section class="panel"><div class="ptitle">${ic("net")} Кімната ${esc(NET.code.toUpperCase())}</div>${ls.length?ls.map((s,i)=>`<div class="lrow">${seatAva(s,i)}<span class="sn">${esc(s.n)}${s.peer&&s.peer===NET.myPeer?" — ви":""}</span></div>`).join(""):`<p class="waitb">Під’єднуємося до господаря кімнати…</p>`}${ls.length?`<p class="waitb">Правила: <b>${VNAME[NET.rv||1]}</b></p>`:""}<p class="waitb">Гра почнеться, коли господар натисне «Почати гру».</p><button class="btn alt" onclick="leave()">Вийти</button></section></div>`;}
 
 /* ================= ЗВУК (синтез WebAudio, без файлів) ================= */
 const SND={ctx:null,mode:(()=>{try{return localStorage.getItem("brami-snd")||"all";}catch(e){return "all";}})(),bird:null};
@@ -920,14 +878,14 @@ const TSTEPS=[
  {sel:".walls",t:"Крок 2 — поставте на двері",b:"Тягніть деталі з лотка на стіну. Першим завжди йде Полотно — тоді оберете замовлення (без замовлення в руці нові двері не почати). За хід можна поставити до 3 деталей.",when:()=>G.phase==="place"&&G.placed===0},
  {sel:".door .strip",t:"Шари дверей",b:"Під кожною стіною — 6 шарів по черзі. ◀ показує, що потрібно зараз, колір рамки — потрібний стиль. ✓ — влучили. Перетягніть деталь на вже заповнений шар, щоб замінити.",when:()=>G.phase==="place"&&G.placed>=1,next:true},
  {sel:".turn .btn",t:"Завершіть хід",b:"Коли поставили, що хотіли, — завершуйте хід. Деталі, що лишились у лотку, почекають.",when:()=>G.phase==="place",next:true},
- {sel:".omkt",t:"Замовлення",b:"Раз за хід можна взяти одне з трьох відкритих замовлень у руку (до 3). Наведіть, щоб збільшити. Вгорі — спільні цілі партії: натисніть на них, щоб побачити бонуси.",when:()=>true,next:true}];
+ {sel:".omkt",t:"Замовлення",b:"Раз за хід можна взяти одне з трьох відкритих замовлень у руку (до 3). Наведіть, щоб збільшити. Нижче — спільні цілі партії: натисніть на них, щоб побачити бонуси.",when:()=>true,next:true}];
 function tutEnd(){TUT.step=-1;try{localStorage.setItem("brami-tut","done");}catch(e){}coachHide();}
 function tutRestart(){TUT.step=0;try{localStorage.removeItem("brami-tut");}catch(e){}mclose(-1);if(G)coach();toast("Навчання увімкнено");}
 function coachHide(){document.querySelectorAll(".coach").forEach(e=>e.remove());document.querySelectorAll(".coach-hl").forEach(e=>e.classList.remove("coach-hl"));}
 function tutNext(){TUT.step++;if(TUT.step>=TSTEPS.length)return tutEnd();coachHide();coach();}
 function coach(){coachHide();if(TUT.step<0||!G||G.over||!canAct()||VIEW!==G.cur)return;
  if(TUT.step===1&&G.phase==="place"&&G.placed>=1)TUT.step=2;if(TUT.step===0&&G.phase==="place")TUT.step=1;
- const s=TSTEPS[TUT.step];if(!s||!s.when())return;const el=document.querySelector(s.sel);if(!el)return;
+ const s=TSTEPS[TUT.step];if(!s||!s.when())return;const el=document.querySelector(s.sel);if(!el||!el.getBoundingClientRect().width)return;
  el.classList.add("coach-hl");const r=el.getBoundingClientRect(),b=document.createElement("div");b.className="coach";
  b.innerHTML=`<b>${s.t}</b><p>${s.b}</p><div class="cbtns">${s.next?`<button class="btn" onclick="tutNext()">Далі</button>`:""}<button class="btn alt" onclick="tutEnd()">Пропустити навчання</button><span>${TUT.step+1}/${TSTEPS.length}</span></div>`;document.body.appendChild(b);
  const bw=Math.min(340,innerWidth-20),bh=b.offsetHeight;let x=r.left+r.width/2-bw/2,y=r.bottom+12,up=false;if(y+bh>innerHeight-10){y=r.top-bh-12;up=true;}if(y<10){y=Math.max(10,Math.min(innerHeight-bh-10,r.top+20));}
@@ -939,7 +897,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FX={c:document.getElementById("fxc"),p:[],amb:[],run:false};
 FX.x=FX.c.getContext("2d");
 /* малі екрани ноутбуків: гра зменшується цілком, щоб усе (разом з цілями) влазило без прокрутки */
-function fitZoom(){const w=innerWidth,hh=innerHeight;let z=1;if(w>=900&&hh>=480)z=Math.max(.6,Math.min(1,hh/940,w/1400));document.documentElement.style.setProperty("--appz",z.toFixed(3));}
+function fitZoom(){const w=innerWidth,hh=innerHeight;let z=1;if(w>=1100&&hh>=560)z=Math.max(.6,Math.min(1,hh/940,w/1400));const st=document.documentElement.style;st.setProperty("--appz",z.toFixed(3));/* дрібний текст не менший за ~10.5px на екрані */st.setProperty("--minf",Math.max(12,10.5/z).toFixed(1)+"px");document.body.classList.toggle("tight",z<.9);}
 addEventListener("resize",fitZoom);fitZoom();
 function fxSize(){const d=devicePixelRatio||1;FX.c.width=innerWidth*d;FX.c.height=innerHeight*d;FX.x.setTransform(d,0,0,d,0,0);}
 addEventListener("resize",fxSize);fxSize();
@@ -960,7 +918,7 @@ function step(){const c=FX.x;c.clearRect(0,0,innerWidth,innerHeight);
  if(FX.p.length||FX.amb.length)requestAnimationFrame(step);else{FX.run=false;c.clearRect(0,0,innerWidth,innerHeight);}}
 function ambient(on){if(RM)return;if(!on){FX.amb=[];return;}if(FX.amb.length)return;const cols=["#7aa35c","#9bbf6a","#d9a35a","#f6b8c8"];
  for(let i=0;i<7;i++)FX.amb.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:.25+Math.random()*.35,s:5+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.02,t:Math.random()*9,c:cols[i%cols.length]});loop();}
-function center(el){if(!el)return [innerWidth/2,innerHeight/2];const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}
+function center(el){if(!el)return [innerWidth/2,innerHeight/2];const r=el.getBoundingClientRect();if(!r.width)return [innerWidth/2,innerHeight/2];return [r.left+r.width/2,r.top+r.height/2];}
 function turnBanner(){if(RM||!G)return;const s=G.seats[G.cur];const b=document.createElement("div");b.className="turnban";b.innerHTML=`<div>${seatAva(s,G.cur)}Хід: ${esc(s.n)}</div>`;document.body.appendChild(b);setTimeout(()=>b.remove(),1600);}
 function doorWow(slot,perfect){const w=document.querySelector(`.wall[data-slot="${slot}"]`);if(!w)return;const [x,y]=center(w);
  w.classList.remove("glowdone");void w.offsetWidth;w.classList.add("glowdone");const sw=document.createElement("div");sw.className="sweep";w.appendChild(sw);setTimeout(()=>sw.remove(),1500);
@@ -971,38 +929,7 @@ document.addEventListener("pointermove",e=>{if(DR||RM)return;const c=e.target.cl
  const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.classList.add("tilting");c.style.transform=`perspective(500px) rotateY(${(px-.5)*16}deg) rotateX(${(.5-py)*16}deg) translateY(-4px) scale(1.04)`;c.style.setProperty("--mx",px*100+"%");c.style.setProperty("--my",py*100+"%");});
 
 lobbyRender();
-/* ===== #compare — звірка листівки-прототипу з дверима, що збираються з деталей ===== */
-function compareTool(){document.body.classList.remove('ingame');CMPLAY=lsGet("brami-cmp-lay")||{};const fix=lsGet("brami-cmp")||{};
- const row=o=>{const f=fix[o]||{};return `<div class="cmprow" data-o="${o}"><div class="cmph"><b>${o} · ${esc(ORD[o].city)} · ${esc(ORD[o].name)}</b></div>
-  <div class="pair"><figure>${protoPic(o)}<figcaption>Листівка-прототип</figcaption></figure><figure><div class="cmpres" data-o="${o}"></div><figcaption>Що збирається · тягніть деталь мишкою, колесо — розмір</figcaption></figure></div>
-  <div class="cmpbar"><span class="cmplys">${LN.map((n,k)=>`<button class="cbtn" data-k="${k}" onclick="cmpPick(${o},${k})">${n}</button>`).join("")}</span>
-  <label>x<input type="number" step="0.5" data-f="0"></label><label>y<input type="number" step="0.5" data-f="1"></label><label>ширина<input type="number" step="0.5" data-f="2"></label><label>висота<input type="number" step="0.5" data-f="3"></label>
-  <button class="cbtn" onclick="cmpReset(${o})">Скинути</button><label class="onl">Накласти листівку<input type="range" min="0" max="90" value="0" oninput="this.closest('.cmprow').querySelector('.onion').style.opacity=this.value/100"></label></div>
-  <div class="cmpsel">${LN.map((n,k)=>`<label>${n} — стиль<select onchange="cmpSet(${o},${k},this.value)">${SK.map(s=>`<option value="${s}" ${(f.req||ORD[o].req)[k]===s?"selected":""}>${STY[s].n}</option>`).join("")}</select></label>`).join("")}<label style="flex:1 1 100%">Що не так (для мене)<input value="${esc(f.note||"")}" oninput="cmpNote(${o},this.value)" placeholder="напр. ручки мають бути нижче й ближче до центру…"></label></div></div>`;};
- app.innerHTML=`<section class="panel cmp"><div class="ptitle">Звірка листівок і дверей<span style="margin-left:auto;display:flex;gap:8px"><button class="cbtn main" onclick="cmpExport()">${ic("copy")}Вивантажити JSON</button><button class="cbtn" onclick="location.hash='';location.reload()">До гри</button></span></div>
- <p class="waitb">Оберіть шар (Фурнітура, Оздоблення…) і перетягніть деталь мишкою, колесом змініть розмір, або впишіть числа. «Накласти листівку» показує прототип напівпрозоро поверх дверей. Одна й та сама деталь (напр. барокові калатала) стоїть у всіх дверях, де вона є, — правка діє на всі. Потім «Вивантажити JSON» і надішліть файл мені.</p>${ORD.map((_,o)=>row(o)).join("")}</section>`;
- ORD.forEach((_,o)=>{CMPSEL[o]=3;cmpDraw(o);});}
-const CMPSEL={};
-function cmpReq(o){const f=(lsGet("brami-cmp")||{})[o];return (f&&f.req)||ORD[o].req;}
-function cmpDraw(o){const rowEl=document.querySelector(`.cmprow[data-o="${o}"]`);if(!rowEl)return;const box=rowEl.querySelector(".cmpres"),L=cmpReq(o).map((s,k)=>({t:TYPES[k],s})),k=CMPSEL[o],on=rowEl.querySelector(".onion"),op=on?on.style.opacity:0;
- box.innerHTML=wallSVG(ORD[o].city,ORD[o].shape,L)+`<img class="onion" src="art/cards/card_${String(o).padStart(2,"0")}.webp" alt="" style="opacity:${op||0}">`;
- box.querySelectorAll("img[data-ly]").forEach(im=>{const i=+im.dataset.ly;im.classList.toggle("cmpon",i===k);im.onpointerdown=ev=>cmpDrag(ev,o,i,im);im.onwheel=ev=>{ev.preventDefault();cmpScale(o,i,ev.deltaY<0?1.03:1/1.03);};});
- rowEl.querySelectorAll(".cmplys button").forEach(b=>b.classList.toggle("on",+b.dataset.k===k));
- const q=layQ(L[k],k);rowEl.querySelectorAll(".cmpbar input[data-f]").forEach(inp=>{inp.value=+(+q[+inp.dataset.f]).toFixed(1);inp.onchange=()=>cmpSetQ(o,k,+inp.dataset.f,+inp.value);});}
-function cmpPick(o,k){CMPSEL[o]=k;cmpDraw(o);}
-function cmpPut(o,i,q){const p={t:TYPES[i],s:cmpReq(o)[i]};CMPLAY[AK(p)]=q.map(v=>Math.round(v*10)/10);lsSet("brami-cmp-lay",CMPLAY);ORD.forEach((_,x)=>{if(x===o||cmpReq(x)[i]===p.s)cmpDraw(x);});}
-function cmpSetQ(o,i,f,v){const q=layQ({t:TYPES[i],s:cmpReq(o)[i]},i).slice();q[f]=v;cmpPut(o,i,q);}
-function cmpScale(o,i,m){CMPSEL[o]=i;const q=layQ({t:TYPES[i],s:cmpReq(o)[i]},i).slice(),cx=q[0]+q[2]/2,cy=q[1]+q[3]/2;q[2]*=m;q[3]*=m;q[0]=cx-q[2]/2;q[1]=cy-q[3]/2;cmpPut(o,i,q);}
-function cmpDrag(ev,o,i,im){ev.preventDefault();CMPSEL[o]=i;const dw=im.parentElement.getBoundingClientRect(),q0=layQ({t:TYPES[i],s:cmpReq(o)[i]},i).slice(),x0=ev.clientX,y0=ev.clientY;let raf=0;
- const mv=e=>{const q=q0.slice();q[0]+=(e.clientX-x0)/dw.width*100;q[1]+=(e.clientY-y0)/dw.height*100;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>cmpPut(o,i,q));};
- const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);cmpDraw(o);};addEventListener("pointermove",mv);addEventListener("pointerup",up);cmpDraw(o);}
-function cmpReset(o){const i=CMPSEL[o];delete CMPLAY[AK({t:TYPES[i],s:cmpReq(o)[i]})];lsSet("brami-cmp-lay",CMPLAY);ORD.forEach((_,x)=>cmpDraw(x));}
-function cmpSet(o,k,s){const fix=lsGet("brami-cmp")||{};const f=fix[o]||(fix[o]={});f.req=(f.req||ORD[o].req.slice());f.req[k]=s;lsSet("brami-cmp",fix);cmpDraw(o);}
-function cmpNote(o,v){const fix=lsGet("brami-cmp")||{};(fix[o]||(fix[o]={})).note=v;lsSet("brami-cmp",fix);}
-function cmpExport(){const fix=lsGet("brami-cmp")||{},lay=lsGet("brami-cmp-lay")||{};const out=ORD.map((o,i)=>({id:i,city:o.city,name:o.name,card:"card_"+String(i).padStart(2,"0"),req_now:o.req,req_new:(fix[i]&&fix[i].req)||o.req,note:(fix[i]&&fix[i].note)||""}));
- const lays={};Object.keys(lay).forEach(k=>{const i=TYPES.indexOf(k.split("_")[0]);lays[k]={now:(ARTM.layout&&ARTM.layout[k])||LAYOUT[i],new:lay[k]};});
- const b=new Blob([JSON.stringify({game:"brami",hint:"layout = [x%, y%, ширина%, висота%] від прорізу дверей",layers:LN,layout:lays,orders:out},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="brami-zvirka.json";document.body.appendChild(a);a.click();a.remove();toast("Файл brami-zvirka.json збережено");}
-if(location.hash==="#compare")compareTool();
+/* повернення в кімнату після оновлення сторінки */
 (function autoResume(){const m=(location.hash||"").match(/^#g-([a-z0-9]{4,6})$/);if(!m)return;const hh=lsGet("brami-host"),gg=lsGet("brami-guest");
  if(hh&&hh.code===m[1])resumeHost(hh.code);else if(gg&&gg.code===m[1])joinRoom(gg.code,gg.name);})();
 </script>
